@@ -1,0 +1,61 @@
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { progressApi } from '../api/client';
+import { useActivePlayer } from '../bluetooth/BluetoothContext';
+import { useStoreSelector } from '../gesture/store';
+import { readRaw, writeJSON } from '../lib/storage';
+import { useComfort } from '../settings/ComfortContext';
+import { LearningController, type LearningSnapshot } from './LearningController';
+
+const LearningContext = createContext<LearningController | null>(null);
+
+/**
+ * Builds the learning context from the Bluetooth-identified player (or the guest profile),
+ * loads their history, and keeps their comfort settings with their profile.
+ */
+export function LearningProvider({ children }: { children: ReactNode }) {
+  const [controller] = useState(
+    () => new LearningController({ read: (kind, key) => readRaw(kind, key), write: (kind, key, value) => writeJSON(kind, key, value) }, progressApi),
+  );
+  const player = useActivePlayer();
+  const { settings, update } = useComfort();
+
+  // Player identified by their device (or gone) → switch whose progress and settings are used.
+  const playerKey = player ? JSON.stringify([player.userId, player.name, player.avatar]) : '';
+  useEffect(() => {
+    const [userId, name, avatar] = playerKey ? (JSON.parse(playerKey) as string[]) : [];
+    void controller.setLearner(userId ? { userId, name, avatar, guest: false } : null);
+  }, [controller, playerKey]);
+
+  // Restore the player's own comfort settings when their profile (or its server copy) loads.
+  const learnerId = useStoreSelector(controller.store, (s) => s.learner.userId);
+  const savedComfort = useStoreSelector(controller.store, (s) => s.comfort);
+  const applied = useRef('');
+  useEffect(() => {
+    const tag = `${learnerId}:${JSON.stringify(savedComfort)}`;
+    if (applied.current === tag) return;
+    applied.current = tag;
+    if (savedComfort) update(savedComfort);
+  }, [learnerId, savedComfort, update]);
+
+  // …and remember changes the player makes while identified.
+  useEffect(() => {
+    const { devMode: _devMode, ...comfort } = settings;
+    controller.saveComfort(comfort);
+  }, [settings, controller]);
+
+  useEffect(() => {
+    if (import.meta.env.DEV) (window as unknown as { __movemindLearning?: LearningController }).__movemindLearning = controller;
+  }, [controller]);
+
+  return <LearningContext.Provider value={controller}>{children}</LearningContext.Provider>;
+}
+
+export function useLearning() {
+  const ctx = useContext(LearningContext);
+  if (!ctx) throw new Error('useLearning must be used inside LearningProvider');
+  return ctx;
+}
+
+export function useLearningState<S>(selector: (s: LearningSnapshot) => S): S {
+  return useStoreSelector(useLearning().store, selector);
+}

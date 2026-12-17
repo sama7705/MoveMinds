@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Palette and type extracted from the MoveMind — HCI Phase 1 Figma frames. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #282344;
+  --color-muted: #605b82;
+  --color-canvas: #f8f6ff;
+  --color-brand: #7c5bff;
+  --color-brand-dark: #5442b8;
+  --color-brand-locked: #b8a7f9;
+  --color-lavender: #ede8ff;
+  --color-lilac: #dbd4f4;
+  --color-panel: #e8e4f9;
+  --color-mint: #c8f2e2;
+  --color-success: #50d3a0;
+  --color-cursor-ring: #50d35d;
+  --color-sun: #ffda70;
+  --color-sun-soft: #ffe8a8;
+  --color-coral: #ff8c85;
+  --color-rose: #fbe6e4;
+  --color-sky: #56c1f0;
+  --color-sky-soft: #d8f2ff;
+  --color-sky-card: #cae8f9;
+  --color-body-light: #c8b3f8;
+  --color-body: #9080d8;
+}
+
+html {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+/* Comfort setting: larger targets scales every rem-based size. */
+html[data-large-targets="true"] {
+  font-size: 112.5%;
+}
+
+/* In developer mouse mode the yellow hand cursor replaces the system cursor. */
+html[data-dev-pointer="true"],
+html[data-dev-pointer="true"] * {
+  cursor: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.animate-pop { animation: pop 0.45s ease-out both; }

@@ -1,0 +1,1807 @@
+{
+ "note": "Real-webcam recordings (one adult, 2026-11-03). Templates and validation are disjoint segment files.",
+ "templates": [
+  {
+   "file": "train3/wave_right/20261103-194352-d6a3941c-5faa-4b-right-41821.json",
+   "label": "wave"
+  },
+  {
+   "file": "train3/wave_right/20261103-194354-d6a3941c-5faa-4b-right-43490.json",
+   "label": "wave"
+  },
+  {
+   "file": "train3/wave_right/20261103-194356-d6a3941c-5faa-4b-right-45995.json",
+   "label": "wave"
+  },
+  {
+   "file": "train3/wave_right/20261103-194359-d6a3941c-5faa-4b-right-48442.json",
+   "label": "wave"
+  },
+  {
+   "file": "train3/wave_right/20261103-194406-d6a3941c-5faa-4b-right-55794.json",
+   "label": "wave"
+  },
+  {
+   "file": "train3/wave_right/20261103-194432-d6a3941c-5faa-4b-right-81791.json",
+   "label": "wave"
+  },
+  {
+   "file": "train3/wave_right/20261103-194434-d6a3941c-5faa-4b-right-84332.json",
+   "label": "wave"
+  },
+  {
+   "file": "train3/wave_right/20261103-194437-d6a3941c-5faa-4b-right-86918.json",
+   "label": "wave"
+  },
+  {
+   "file": "train3/wave_left/20261103-194721-95c64e5d-757d-4f-left-25824.json",
+   "label": "wave"
+  },
+  {
+   "file": "train4/wave_left/20261103-195109-db590e28-d584-4a-left-26472.json",
+   "label": "wave"
+  },
+  {
+   "file": "train4/draw_circle/20261103-195629-38c601bb-b73b-4f-right-14951.json",
+   "label": "circle"
+  },
+  {
+   "file": "train4/draw_circle/20261103-195634-38c601bb-b73b-4f-right-20005.json",
+   "label": "circle"
+  },
+  {
+   "file": "train4/draw_circle/20261103-195639-38c601bb-b73b-4f-right-25044.json",
+   "label": "circle"
+  }
+ ],
+ "validation": [
+  {
+   "file": "train4/wave_left/20261103-195112-db590e28-d584-4a-left-29114.json",
+   "expect": "wave_left"
+  },
+  {
+   "file": "train4/wave_left/20261103-195112-db590e28-d584-4a-left-29321.json",
+   "expect": "wave_left"
+  },
+  {
+   "file": "train4/draw_circle/20261103-195632-38c601bb-b73b-4f-right-17493.json",
+   "expect": "draw_circle"
+  },
+  {
+   "file": "train4/draw_circle/20261103-195637-38c601bb-b73b-4f-right-22528.json",
+   "expect": "draw_circle"
+  },
+  {
+   "file": "train4/draw_circle/20261103-195642-38c601bb-b73b-4f-right-27551.json",
+   "expect": "draw_circle"
+  },
+  {
+   "file": "train/wave_right/20261103-191734-9bfee9e3-5eb4-4d-right-22116.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-191739-9bfee9e3-5eb4-4d-right-26426.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-191800-9bfee9e3-5eb4-4d-right-48170.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-191803-9bfee9e3-5eb4-4d-right-50716.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-191950-9bfee9e3-5eb4-4d-right-157689.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-191953-9bfee9e3-5eb4-4d-right-160287.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192222-9bfee9e3-5eb4-4d-right-309841.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192227-9bfee9e3-5eb4-4d-right-314910.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192230-9bfee9e3-5eb4-4d-right-318006.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192233-9bfee9e3-5eb4-4d-right-320523.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192238-9bfee9e3-5eb4-4d-right-326041.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192241-9bfee9e3-5eb4-4d-right-328604.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192243-9bfee9e3-5eb4-4d-right-331167.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192246-9bfee9e3-5eb4-4d-right-333878.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192249-9bfee9e3-5eb4-4d-right-336453.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192256-9bfee9e3-5eb4-4d-right-343451.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192258-9bfee9e3-5eb4-4d-right-345958.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192301-9bfee9e3-5eb4-4d-right-348731.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192306-9bfee9e3-5eb4-4d-right-353362.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192308-9bfee9e3-5eb4-4d-right-355935.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192311-9bfee9e3-5eb4-4d-right-358343.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192314-9bfee9e3-5eb4-4d-right-362213.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192317-9bfee9e3-5eb4-4d-right-364741.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192439-9bfee9e3-5eb4-4d-right-446657.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-192443-9bfee9e3-5eb4-4d-right-450855.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193134-9ccebdf9-dc49-41-right-91325.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193136-9ccebdf9-dc49-41-right-93890.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193139-9ccebdf9-dc49-41-right-96395.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193200-9ccebdf9-dc49-41-right-117650.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193202-9ccebdf9-dc49-41-right-119508.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193207-9ccebdf9-dc49-41-right-123935.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193220-9ccebdf9-dc49-41-right-136985.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193222-9ccebdf9-dc49-41-right-139527.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193225-9ccebdf9-dc49-41-right-142075.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193241-9ccebdf9-dc49-41-right-157966.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193244-9ccebdf9-dc49-41-right-161566.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193301-9ccebdf9-dc49-41-right-178406.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193304-9ccebdf9-dc49-41-right-180975.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193306-9ccebdf9-dc49-41-right-183518.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193311-9ccebdf9-dc49-41-right-188797.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193351-9ccebdf9-dc49-41-right-227837.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193353-9ccebdf9-dc49-41-right-230350.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193358-9ccebdf9-dc49-41-right-235438.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193433-9ccebdf9-dc49-41-right-270880.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193441-9ccebdf9-dc49-41-right-278047.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193501-9ccebdf9-dc49-41-right-298427.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193506-9ccebdf9-dc49-41-right-303644.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193509-9ccebdf9-dc49-41-right-306243.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193554-9fe006c2-7008-45-right-17179.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193606-9fe006c2-7008-45-right-29461.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193609-9fe006c2-7008-45-right-32030.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193611-9fe006c2-7008-45-right-34537.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193620-9fe006c2-7008-45-right-43847.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193653-9fe006c2-7008-45-right-76000.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193727-9fe006c2-7008-45-right-110804.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193730-9fe006c2-7008-45-right-113367.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193748-9fe006c2-7008-45-right-131337.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193833-9fe006c2-7008-45-right-176147.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193909-9fe006c2-7008-45-right-212122.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193911-9fe006c2-7008-45-right-214677.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193914-9fe006c2-7008-45-right-217219.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193926-9fe006c2-7008-45-right-229526.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193929-9fe006c2-7008-45-right-232073.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193932-9fe006c2-7008-45-right-234986.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193938-9fe006c2-7008-45-right-241524.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-193959-9fe006c2-7008-45-right-262011.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-194001-9fe006c2-7008-45-right-264575.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train2/wave_right/20261103-194004-9fe006c2-7008-45-right-266960.json",
+   "expect": "wave_right"
+  },
+  {
+   "file": "train/wave_right/20261103-191723-9bfee9e3-5eb4-4d-left-10395.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191723-9bfee9e3-5eb4-4d-left-10631.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191728-9bfee9e3-5eb4-4d-left-15324.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191732-9bfee9e3-5eb4-4d-left-19677.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191734-9bfee9e3-5eb4-4d-left-22193.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191737-9bfee9e3-5eb4-4d-left-24703.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191739-9bfee9e3-5eb4-4d-left-27269.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191742-9bfee9e3-5eb4-4d-left-29335.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191747-9bfee9e3-5eb4-4d-left-34597.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191749-9bfee9e3-5eb4-4d-left-36476.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191751-9bfee9e3-5eb4-4d-left-38707.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191752-9bfee9e3-5eb4-4d-left-39950.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191758-9bfee9e3-5eb4-4d-left-45407.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191800-9bfee9e3-5eb4-4d-left-48009.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191803-9bfee9e3-5eb4-4d-left-50556.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191805-9bfee9e3-5eb4-4d-left-53092.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191808-9bfee9e3-5eb4-4d-left-55637.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191808-9bfee9e3-5eb4-4d-left-55945.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191810-9bfee9e3-5eb4-4d-left-57833.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191813-9bfee9e3-5eb4-4d-left-60967.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191816-9bfee9e3-5eb4-4d-left-63538.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191818-9bfee9e3-5eb4-4d-left-66050.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191819-9bfee9e3-5eb4-4d-left-66440.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191821-9bfee9e3-5eb4-4d-left-68882.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191824-9bfee9e3-5eb4-4d-left-72224.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191825-9bfee9e3-5eb4-4d-left-72776.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191830-9bfee9e3-5eb4-4d-left-78172.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191833-9bfee9e3-5eb4-4d-left-80735.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191835-9bfee9e3-5eb4-4d-left-83297.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191837-9bfee9e3-5eb4-4d-left-84237.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191838-9bfee9e3-5eb4-4d-left-85748.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191842-9bfee9e3-5eb4-4d-left-89117.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191933-9bfee9e3-5eb4-4d-left-140500.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191935-9bfee9e3-5eb4-4d-left-143060.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191938-9bfee9e3-5eb4-4d-left-145628.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191940-9bfee9e3-5eb4-4d-left-148156.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191943-9bfee9e3-5eb4-4d-left-150718.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191945-9bfee9e3-5eb4-4d-left-153246.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191948-9bfee9e3-5eb4-4d-left-155805.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191951-9bfee9e3-5eb4-4d-left-158314.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191952-9bfee9e3-5eb4-4d-left-159979.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191954-9bfee9e3-5eb4-4d-left-161185.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191955-9bfee9e3-5eb4-4d-left-162587.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-191958-9bfee9e3-5eb4-4d-left-165905.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192001-9bfee9e3-5eb4-4d-left-168471.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192003-9bfee9e3-5eb4-4d-left-171005.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192006-9bfee9e3-5eb4-4d-left-173556.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192007-9bfee9e3-5eb4-4d-left-174327.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192014-9bfee9e3-5eb4-4d-left-181646.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192014-9bfee9e3-5eb4-4d-left-181712.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192051-9bfee9e3-5eb4-4d-left-218561.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192052-9bfee9e3-5eb4-4d-left-219345.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192105-9bfee9e3-5eb4-4d-left-232215.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192143-9bfee9e3-5eb4-4d-left-270808.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192148-9bfee9e3-5eb4-4d-left-274995.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192200-9bfee9e3-5eb4-4d-left-287117.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192202-9bfee9e3-5eb4-4d-left-290275.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192203-9bfee9e3-5eb4-4d-left-290902.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192204-9bfee9e3-5eb4-4d-left-291456.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192207-9bfee9e3-5eb4-4d-left-294787.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192208-9bfee9e3-5eb4-4d-left-295199.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192210-9bfee9e3-5eb4-4d-left-298002.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192214-9bfee9e3-5eb4-4d-left-301713.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192216-9bfee9e3-5eb4-4d-left-303758.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192219-9bfee9e3-5eb4-4d-left-306836.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192222-9bfee9e3-5eb4-4d-left-309682.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192223-9bfee9e3-5eb4-4d-left-310850.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192225-9bfee9e3-5eb4-4d-left-312211.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192226-9bfee9e3-5eb4-4d-left-313859.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192229-9bfee9e3-5eb4-4d-left-316789.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192231-9bfee9e3-5eb4-4d-left-319341.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192234-9bfee9e3-5eb4-4d-left-321896.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192235-9bfee9e3-5eb4-4d-left-322662.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192238-9bfee9e3-5eb4-4d-left-325881.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192241-9bfee9e3-5eb4-4d-left-328604.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192243-9bfee9e3-5eb4-4d-left-331167.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192244-9bfee9e3-5eb4-4d-left-331822.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192247-9bfee9e3-5eb4-4d-left-334505.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192249-9bfee9e3-5eb4-4d-left-337142.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192252-9bfee9e3-5eb4-4d-left-339665.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192255-9bfee9e3-5eb4-4d-left-342383.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192257-9bfee9e3-5eb4-4d-left-345141.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192300-9bfee9e3-5eb4-4d-left-347650.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192302-9bfee9e3-5eb4-4d-left-350212.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192305-9bfee9e3-5eb4-4d-left-352749.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192308-9bfee9e3-5eb4-4d-left-355548.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192311-9bfee9e3-5eb4-4d-left-358062.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192313-9bfee9e3-5eb4-4d-left-361082.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192314-9bfee9e3-5eb4-4d-left-362062.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192316-9bfee9e3-5eb4-4d-left-363324.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192319-9bfee9e3-5eb4-4d-left-366309.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192321-9bfee9e3-5eb4-4d-left-367981.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192357-9bfee9e3-5eb4-4d-left-405045.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192403-9bfee9e3-5eb4-4d-left-410400.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192404-9bfee9e3-5eb4-4d-left-411463.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192406-9bfee9e3-5eb4-4d-left-413404.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192408-9bfee9e3-5eb4-4d-left-416342.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192411-9bfee9e3-5eb4-4d-left-418895.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192414-9bfee9e3-5eb4-4d-left-421455.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192416-9bfee9e3-5eb4-4d-left-423956.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192419-9bfee9e3-5eb4-4d-left-426525.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192421-9bfee9e3-5eb4-4d-left-429095.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192422-9bfee9e3-5eb4-4d-left-430111.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192428-9bfee9e3-5eb4-4d-left-435643.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192429-9bfee9e3-5eb4-4d-left-436634.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192434-9bfee9e3-5eb4-4d-left-441535.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192436-9bfee9e3-5eb4-4d-left-444047.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192437-9bfee9e3-5eb4-4d-left-444289.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192438-9bfee9e3-5eb4-4d-left-445174.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192439-9bfee9e3-5eb4-4d-left-446499.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192442-9bfee9e3-5eb4-4d-left-449083.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192443-9bfee9e3-5eb4-4d-left-450933.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192445-9bfee9e3-5eb4-4d-left-452157.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192447-9bfee9e3-5eb4-4d-left-454170.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192448-9bfee9e3-5eb4-4d-left-455522.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192451-9bfee9e3-5eb4-4d-left-458155.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192452-9bfee9e3-5eb4-4d-left-459653.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192457-9bfee9e3-5eb4-4d-left-465137.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192501-9bfee9e3-5eb4-4d-left-469005.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192504-9bfee9e3-5eb4-4d-left-471730.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192506-9bfee9e3-5eb4-4d-left-474262.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train/wave_right/20261103-192508-9bfee9e3-5eb4-4d-left-475993.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193024-9ccebdf9-dc49-41-left-20889.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193026-9ccebdf9-dc49-41-left-23461.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193029-9ccebdf9-dc49-41-left-25961.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193031-9ccebdf9-dc49-41-left-28514.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193034-9ccebdf9-dc49-41-left-31082.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193036-9ccebdf9-dc49-41-left-33587.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193039-9ccebdf9-dc49-41-left-36129.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193041-9ccebdf9-dc49-41-left-38697.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193042-9ccebdf9-dc49-41-left-39104.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193045-9ccebdf9-dc49-41-left-41947.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193047-9ccebdf9-dc49-41-left-44010.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193050-9ccebdf9-dc49-41-left-47528.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193053-9ccebdf9-dc49-41-left-50062.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193055-9ccebdf9-dc49-41-left-52604.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193058-9ccebdf9-dc49-41-left-55105.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193100-9ccebdf9-dc49-41-left-57694.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193103-9ccebdf9-dc49-41-left-60196.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193105-9ccebdf9-dc49-41-left-62750.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193108-9ccebdf9-dc49-41-left-65295.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193111-9ccebdf9-dc49-41-left-67966.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193113-9ccebdf9-dc49-41-left-70520.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193116-9ccebdf9-dc49-41-left-73084.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193118-9ccebdf9-dc49-41-left-75639.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193121-9ccebdf9-dc49-41-left-78205.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193124-9ccebdf9-dc49-41-left-80746.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193126-9ccebdf9-dc49-41-left-83285.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193128-9ccebdf9-dc49-41-left-85854.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193131-9ccebdf9-dc49-41-left-88408.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193133-9ccebdf9-dc49-41-left-90916.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193136-9ccebdf9-dc49-41-left-93419.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193139-9ccebdf9-dc49-41-left-96142.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193141-9ccebdf9-dc49-41-left-98745.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193144-9ccebdf9-dc49-41-left-101285.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193146-9ccebdf9-dc49-41-left-103816.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193149-9ccebdf9-dc49-41-left-106327.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193151-9ccebdf9-dc49-41-left-108857.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193154-9ccebdf9-dc49-41-left-111388.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193155-9ccebdf9-dc49-41-left-111696.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193157-9ccebdf9-dc49-41-left-113608.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193159-9ccebdf9-dc49-41-left-116285.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193201-9ccebdf9-dc49-41-left-118821.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193204-9ccebdf9-dc49-41-left-121356.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193206-9ccebdf9-dc49-41-left-123862.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193209-9ccebdf9-dc49-41-left-126377.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193212-9ccebdf9-dc49-41-left-128990.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193214-9ccebdf9-dc49-41-left-131506.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193217-9ccebdf9-dc49-41-left-134029.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193219-9ccebdf9-dc49-41-left-136718.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193220-9ccebdf9-dc49-41-left-136807.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193222-9ccebdf9-dc49-41-left-139680.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193225-9ccebdf9-dc49-41-left-142223.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193227-9ccebdf9-dc49-41-left-144725.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193230-9ccebdf9-dc49-41-left-147329.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193232-9ccebdf9-dc49-41-left-149897.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193235-9ccebdf9-dc49-41-left-152405.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193236-9ccebdf9-dc49-41-left-153333.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193239-9ccebdf9-dc49-41-left-156107.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193241-9ccebdf9-dc49-41-left-158681.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193244-9ccebdf9-dc49-41-left-161252.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193246-9ccebdf9-dc49-41-left-163899.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193249-9ccebdf9-dc49-41-left-166423.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193252-9ccebdf9-dc49-41-left-169010.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193254-9ccebdf9-dc49-41-left-171512.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193257-9ccebdf9-dc49-41-left-174018.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193259-9ccebdf9-dc49-41-left-176578.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193302-9ccebdf9-dc49-41-left-179155.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193304-9ccebdf9-dc49-41-left-181669.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193307-9ccebdf9-dc49-41-left-184186.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193309-9ccebdf9-dc49-41-left-186755.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193312-9ccebdf9-dc49-41-left-189323.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193314-9ccebdf9-dc49-41-left-191881.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193317-9ccebdf9-dc49-41-left-194411.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193319-9ccebdf9-dc49-41-left-196925.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193322-9ccebdf9-dc49-41-left-199457.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193325-9ccebdf9-dc49-41-left-201960.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193327-9ccebdf9-dc49-41-left-204624.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193330-9ccebdf9-dc49-41-left-207238.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193331-9ccebdf9-dc49-41-left-208322.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193338-9ccebdf9-dc49-41-left-215814.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193341-9ccebdf9-dc49-41-left-218508.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193344-9ccebdf9-dc49-41-left-221085.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193346-9ccebdf9-dc49-41-left-223639.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193349-9ccebdf9-dc49-41-left-226184.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193349-9ccebdf9-dc49-41-left-226485.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193352-9ccebdf9-dc49-41-left-229445.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193353-9ccebdf9-dc49-41-left-230073.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193356-9ccebdf9-dc49-41-left-233020.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193358-9ccebdf9-dc49-41-left-235532.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193400-9ccebdf9-dc49-41-left-237431.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193403-9ccebdf9-dc49-41-left-240324.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193405-9ccebdf9-dc49-41-left-242880.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193408-9ccebdf9-dc49-41-left-245401.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193411-9ccebdf9-dc49-41-left-247965.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193413-9ccebdf9-dc49-41-left-250505.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193416-9ccebdf9-dc49-41-left-253049.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193418-9ccebdf9-dc49-41-left-255668.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193420-9ccebdf9-dc49-41-left-256705.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193432-9ccebdf9-dc49-41-left-269903.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193435-9ccebdf9-dc49-41-left-272463.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193438-9ccebdf9-dc49-41-left-275129.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193441-9ccebdf9-dc49-41-left-277647.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193443-9ccebdf9-dc49-41-left-280474.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193446-9ccebdf9-dc49-41-left-282983.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193448-9ccebdf9-dc49-41-left-285774.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193449-9ccebdf9-dc49-41-left-285987.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193453-9ccebdf9-dc49-41-left-289985.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193455-9ccebdf9-dc49-41-left-291812.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193457-9ccebdf9-dc49-41-left-294317.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193459-9ccebdf9-dc49-41-left-296880.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193502-9ccebdf9-dc49-41-left-299395.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193503-9ccebdf9-dc49-41-left-300049.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193505-9ccebdf9-dc49-41-left-302664.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193508-9ccebdf9-dc49-41-left-305206.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193510-9ccebdf9-dc49-41-left-307762.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193513-9ccebdf9-dc49-41-left-310277.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193515-9ccebdf9-dc49-41-left-312851.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193517-9ccebdf9-dc49-41-left-313663.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193541-9fe006c2-7008-45-left-3542.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193543-9fe006c2-7008-45-left-6112.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193546-9fe006c2-7008-45-left-8909.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193548-9fe006c2-7008-45-left-10869.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193550-9fe006c2-7008-45-left-13559.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193553-9fe006c2-7008-45-left-16104.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193555-9fe006c2-7008-45-left-18676.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193556-9fe006c2-7008-45-left-18973.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193601-9fe006c2-7008-45-left-24066.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193603-9fe006c2-7008-45-left-26647.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193606-9fe006c2-7008-45-left-29245.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193608-9fe006c2-7008-45-left-31767.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193611-9fe006c2-7008-45-left-34386.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193614-9fe006c2-7008-45-left-37052.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193614-9fe006c2-7008-45-left-37364.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193620-9fe006c2-7008-45-left-43377.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193623-9fe006c2-7008-45-left-46027.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193624-9fe006c2-7008-45-left-47206.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193626-9fe006c2-7008-45-left-49777.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193629-9fe006c2-7008-45-left-52349.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193632-9fe006c2-7008-45-left-55049.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193634-9fe006c2-7008-45-left-57628.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193637-9fe006c2-7008-45-left-60200.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193638-9fe006c2-7008-45-left-60980.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193644-9fe006c2-7008-45-left-67003.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193646-9fe006c2-7008-45-left-69576.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193649-9fe006c2-7008-45-left-72231.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193651-9fe006c2-7008-45-left-74763.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193654-9fe006c2-7008-45-left-77289.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193656-9fe006c2-7008-45-left-78865.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193659-9fe006c2-7008-45-left-82832.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193702-9fe006c2-7008-45-left-85424.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193705-9fe006c2-7008-45-left-87972.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193707-9fe006c2-7008-45-left-90570.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193710-9fe006c2-7008-45-left-93079.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193711-9fe006c2-7008-45-left-94234.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193715-9fe006c2-7008-45-left-98800.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193718-9fe006c2-7008-45-left-101308.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193720-9fe006c2-7008-45-left-103824.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193723-9fe006c2-7008-45-left-106390.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193726-9fe006c2-7008-45-left-108934.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193728-9fe006c2-7008-45-left-111487.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193731-9fe006c2-7008-45-left-114019.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193733-9fe006c2-7008-45-left-116664.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193736-9fe006c2-7008-45-left-119181.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193739-9fe006c2-7008-45-left-121608.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193741-9fe006c2-7008-45-left-124607.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193744-9fe006c2-7008-45-left-127140.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193746-9fe006c2-7008-45-left-129707.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193749-9fe006c2-7008-45-left-132303.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193752-9fe006c2-7008-45-left-134870.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193753-9fe006c2-7008-45-left-136156.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193756-9fe006c2-7008-45-left-139242.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193758-9fe006c2-7008-45-left-141870.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193801-9fe006c2-7008-45-left-144380.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193804-9fe006c2-7008-45-left-147015.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193805-9fe006c2-7008-45-left-147900.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193808-9fe006c2-7008-45-left-151374.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193811-9fe006c2-7008-45-left-154032.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193813-9fe006c2-7008-45-left-156619.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193814-9fe006c2-7008-45-left-156696.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193815-9fe006c2-7008-45-left-157647.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193817-9fe006c2-7008-45-left-159858.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193820-9fe006c2-7008-45-left-163865.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193822-9fe006c2-7008-45-left-165164.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193824-9fe006c2-7008-45-left-166699.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193827-9fe006c2-7008-45-left-170218.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193830-9fe006c2-7008-45-left-173246.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193832-9fe006c2-7008-45-left-175245.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193836-9fe006c2-7008-45-left-178941.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193839-9fe006c2-7008-45-left-182540.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193845-9fe006c2-7008-45-left-188036.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193852-9fe006c2-7008-45-left-195265.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193855-9fe006c2-7008-45-left-198081.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193857-9fe006c2-7008-45-left-200584.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193859-9fe006c2-7008-45-left-201820.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193903-9fe006c2-7008-45-left-206180.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193905-9fe006c2-7008-45-left-208774.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193908-9fe006c2-7008-45-left-211357.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193910-9fe006c2-7008-45-left-213865.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193913-9fe006c2-7008-45-left-216427.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193916-9fe006c2-7008-45-left-218988.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193918-9fe006c2-7008-45-left-220805.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193923-9fe006c2-7008-45-left-225724.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193927-9fe006c2-7008-45-left-229920.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193929-9fe006c2-7008-45-left-232144.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193932-9fe006c2-7008-45-left-235227.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193934-9fe006c2-7008-45-left-237889.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193937-9fe006c2-7008-45-left-240431.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193940-9fe006c2-7008-45-left-242632.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193945-9fe006c2-7008-45-left-247960.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193946-9fe006c2-7008-45-left-249263.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193951-9fe006c2-7008-45-left-254124.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193953-9fe006c2-7008-45-left-256631.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193956-9fe006c2-7008-45-left-259140.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-193958-9fe006c2-7008-45-left-261672.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-194001-9fe006c2-7008-45-left-264247.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-194003-9fe006c2-7008-45-left-266804.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-194006-9fe006c2-7008-45-left-269329.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-194009-9fe006c2-7008-45-left-271961.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-194011-9fe006c2-7008-45-left-274517.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train2/wave_right/20261103-194012-9fe006c2-7008-45-left-274687.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194316-d6a3941c-5faa-4b-left-6073.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194320-d6a3941c-5faa-4b-left-10256.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194323-d6a3941c-5faa-4b-left-12798.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194323-d6a3941c-5faa-4b-left-12869.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194325-d6a3941c-5faa-4b-left-15460.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194328-d6a3941c-5faa-4b-left-17994.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194329-d6a3941c-5faa-4b-left-18974.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194334-d6a3941c-5faa-4b-left-24115.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194337-d6a3941c-5faa-4b-left-26646.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194339-d6a3941c-5faa-4b-left-29196.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194340-d6a3941c-5faa-4b-left-29351.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194342-d6a3941c-5faa-4b-left-30895.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194344-d6a3941c-5faa-4b-left-33319.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194345-d6a3941c-5faa-4b-left-34706.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194424-d6a3941c-5faa-4b-left-73930.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194427-d6a3941c-5faa-4b-left-76809.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194429-d6a3941c-5faa-4b-left-79368.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194432-d6a3941c-5faa-4b-left-81930.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194434-d6a3941c-5faa-4b-left-84476.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194437-d6a3941c-5faa-4b-left-86989.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_right/20261103-194437-d6a3941c-5faa-4b-left-87146.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_left/20261103-194715-95c64e5d-757d-4f-right-18814.json",
+   "expect": "negative"
+  },
+  {
+   "file": "train3/wave_left/20261103-194719-95c64e5d-757d-4f-right-23195.json",
+   "expect": "negative"
+  }
+ ]
+}

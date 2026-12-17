@@ -1,0 +1,25 @@
+# Dependencies and build output
+node_modules/
+dist/
+frontend/public/mediapipe/
+*.tsbuildinfo
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets
+.env*
+*.key
+*.pem
+
+# Private user data (never commit): database, raw body-landmark recordings,
+# registered face images, gaze/experiment session data, model weights
+backend/data/
+*.db
+*.db-journal
+backend/recordings/
+backend/registered_faces/
+registered_faces/
+backend/sessions/
+*.pt

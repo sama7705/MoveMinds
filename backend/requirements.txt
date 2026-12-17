@@ -1,0 +1,9 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+dollarpy==0.1.1  # $P point-cloud recognizer (gesture classification)
+sqlalchemy>=2.0  # learning progress per UserID (SQLite)
+bleak>=0.22  # Computer Bluetooth scanning (app/ble.py); the API still starts without it
+
+# tests
+pytest>=8
+httpx>=0.27
