@@ -32,3 +32,8 @@
 | 2026-12-18 | Mood helper is opt-in, 3-of-4 stability + 15 s cooldown, calm theme as an overlay attribute | Expressions are uncertain; the student's theme must come back unchanged |
 | 2026-12-18 | Gaze = MediaPipe Face Landmarker iris points in the browser + 9-point calibration (ridge regression) | No pupil-tracking lab; reuses the MediaPipe stack and the one camera stream; no extra install |
 | 2026-12-18 | Dominant region needs ≥ 60 valid samples (≥ 50 % of the window), ≥ 40 % share and a 10-point lead | Avoids highlighting from blinks, missing faces or spread-out looking |
+| 2026-12-18 | Experiment = within-subjects, counterbalanced (OS/SO alternating), practice in Science World, measured round in Math Adventures | Same task for both techniques; practice in another subject keeps the measured round at the Easy level |
+| 2026-12-18 | Repeated-measures ANOVA both in Excel formulas (2-level closed form, FDIST) and in Python (statsmodels AnovaRM) | Workbook recalculates without scripts; the script gives a report; both cross-checked against scipy's paired test |
+| 2026-12-18 | Retry hint only for unreadable movements (low score, ambiguous, unclear direction), never for deliberate suppressions | Heuristic evaluation H-02: feedback without nagging after arm raises or return strokes |
+| 2026-12-18 | Camera off by hand-hold, on again also by click | Requirement 10 start/stop; hand control cannot exist without the camera |
+| 2026-12-18 | Recognizer details (DollarPy shape, distance) only in development builds | Needed as demo evidence; jargon for children (H-12) |

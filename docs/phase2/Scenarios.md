@@ -16,9 +16,8 @@ scenario below follows the 8 stages requested by the TA:
 A recognition label on its own is never the end of a scenario: every scenario ends in a change
 inside MoveMinds.
 
-**Status column:**
-- **Implemented:** the code exists and was tested; the evidence is in `PROJECT_STATUS.md`.
-- **Planned:** designed here, built in the named milestone.
+**Status:** S1–S2 implemented and verified in the browser; S3–S9 implemented and simulated-tested
+(not yet with the real webcam or real children). Evidence is in `PROJECT_STATUS.md`.
 
 **Personas (fictional, for design only; not survey participants):**
 - **Lina**, 7, grade 2. Beginner reader; likes shapes; tires quickly.
@@ -69,95 +68,116 @@ A new child, Youssef, joins the class. His parents sign the consent form. Mr. Ka
 | Visible feedback | "Hi, Lina!" pill; interface switches to her Mint theme; the subject screen shows only **Shapes** with a "From Ms. Hana" badge |
 | Final outcome | Lina plays her assigned questions at her level; her round is saved to her own progress |
 
-### S3. Object-based interaction: YOLO + DollarPy (Milestone 3)
+### Shared move vocabulary (S3 and S4)
 
-**Shared gesture vocabulary:** S3 and S4 use the same gestures and actions, so the two interaction techniques can be compared in the experiment.
+S3 and S4 use the **same moves and the same actions**, so the two techniques can be compared in the
+experiment (S9). One dispatcher (`frontend/src/interaction/commands.ts`) applies them, with a 0.9 s
+cooldown so one movement never triggers two actions.
 
-| Gesture | Action in the "Move & Answer" activity |
-|---|---|
-| `Swipe_Left` | Choose the left answer card |
-| `Swipe_Right` | Choose the right answer card |
-| `Swipe_Up` | Next question (after feedback) |
-| `Swipe_Down` | Scroll down (on reading/explanation pages) |
-| `Circle` | Hear / show the question again |
+| Move | Categories / Results | Quiz |
+|---|---|---|
+| 👈 / 👉 swipe left / right | Highlight the previous / next card | Highlight the previous / next answer |
+| 👆 swipe up | Open the highlighted card | Choose the highlighted answer; after feedback: next question |
+| 🔄 circle | — | Repeat the question (spoken if sounds are on) |
+| 👇 swipe down | Scroll down | Scroll down |
 
-DollarPy recognises the **shape** (horizontal line, vertical line, circle). The **direction** comes from the ordered trajectory (first → last point). The final label combines both, e.g. vertical + upward = `Swipe_Up`.
+DollarPy ($P) recognises the **shape** (horizontal line, vertical line, circle, wave). The
+**direction** comes from the ordered trajectory (first → last point, mirrored view), because a
+point-cloud recognizer cannot tell left from right. Hand-hold keeps working in every mode.
 
-| Stage | Description |
-|---|---|
-| Initial state | "Move & Answer: Object mode". Question "Is 7 + 5 = 12?" with two cards: ✗ No (left) and ✓ Yes (right). Camera preview in a corner; status "Show me your ball" |
-| User objective | Omar wants to answer "Yes" by moving a ball |
-| User interaction | Omar holds a ball (COCO class `sports ball`) and moves it from left to right |
-| Detection | Browser sends small frames over the WebSocket. YOLO (Ultralytics, `yolo11n.pt` as in the course lab) detects `sports ball` 0.82; ByteTrack keeps **ID 3** across frames; box, class, confidence and ID are drawn in the preview |
-| Recognition | Centre points of ID 3 form a trajectory. Movement starts above a speed threshold and ends when the ball stops. **DollarPy** → `horizontal` (score above threshold); direction check: x increased → `Swipe_Right` |
-| Application action | Selects the right card (✓ Yes) and checks the answer |
-| Visible feedback | Toast "Ball moved right → Yes"; the card turns green with ✓; star and sound |
-| Final outcome | Answer recorded; a `Swipe_Up` (or hand-hold Next) goes to the next question. Ball lost or still → no action; repeated movement within the 1.5 s cooldown → ignored |
+Status of S3–S9: **implemented and simulated-tested** (evidence in `PROJECT_STATUS.md`); none has
+yet been tested with real children or the real webcam (steps in `MANUAL_TESTING.md`).
 
-### S4. MediaPipe skeleton interaction: Pose + DollarPy (Milestone 3)
+### S3. Object-based interaction: YOLO + DollarPy
 
 | Stage | Description |
 |---|---|
-| Initial state | Same activity in "Body mode"; skeleton overlay in the preview; status "Move your right hand" |
-| User objective | Lina wants to answer "No" (left card) |
-| User interaction | Lina moves her right wrist from right to left in front of her body |
-| Detection | MediaPipe Pose (browser) gives 33 landmarks per frame; the wrist landmark (16) is tracked and normalised by shoulder width; frames stream over the WebSocket |
-| Recognition | Backend builds the wrist trajectory → **DollarPy** `horizontal` → direction: x decreased (mirrored view) → `Swipe_Left` |
-| Application action | Selects the left card (✗ No) and checks the answer |
-| Visible feedback | "Right hand moved left → No"; card highlighted; feedback as in S3 |
-| Final outcome | Same as S3. A `Circle` gesture repeats the question. Hand-hold still works throughout as a fallback |
+| Initial state | Comfort → "How do you want to play?" = **⚽ Object moves**. Math quiz "What is 2 + 3?" with answers 4, 5, 6; header pill "⚽ Object moves: show a ball, cup, bottle or fruit"; camera preview in the corner |
+| User objective | Omar wants to answer "5" using the ball in his hand |
+| User interaction | He holds the ball up, moves it to the right (answer 5 highlighted), then moves it up |
+| Detection | The browser sends 320 px frames (≤ 12 fps) over `/ws/vision`. **YOLO11n** (course `YOLOV11.ipynb`) detects `sports ball` (conf ≥ 0.25); the centroid tracker locks onto it (track ID kept while it moves, other balls ignored). Box, label, confidence and ID are drawn in the preview; the pill says "tracking sports ball" |
+| Recognition | The ball's centre points form a movement that starts when it moves and ends when it stops. **DollarPy** → `line_h`, direction x increased → `swipe_right`; then `line_v`, upward → `swipe_up`. A quick move back to the middle is a return stroke and is ignored |
+| Application action | `swipe_right` highlights the next answer; `swipe_up` chooses it and the game checks it |
+| Visible feedback | Toast "👉 Swipe right → Highlighted “5”", then "👆 Swipe up → Chose “5”"; the answer turns green, star and sound. An unreadable movement shows "🤔 I didn't catch that. Try a bigger, smoother move." |
+| Final outcome | The answer is recorded in the round; another swipe up goes to the next question. Ball lost → pill "object lost…" and no action |
 
-### S5. Face identification and authorised registration (Milestone 5)
-
-| Stage | Description |
-|---|---|
-| Initial state | Welcome screen, "Look at the camera to start" |
-| User objective | A known student starts quickly; an unknown child is registered safely |
-| User interaction | The child looks at the camera |
-| Detection | Face detected in the frame |
-| Recognition | Compared with `registered_faces/students/*`. **Known** → `student_002`. **Unknown** → no match above the threshold |
-| Application action | Known: load the context (as S2). Unknown: "I don't know you yet. You can play as a Guest." Guest = default content, nothing stored, no privileges. The teacher enters a PIN → **Register** → consent checkbox → capture a reference photo → name, ID, role → saved to the folder and database |
-| Visible feedback | Name and avatar shown / "Guest" badge / "Registered ✓" |
-| Final outcome | The newly registered child is recognised in the next session. Teacher/admin interfaces always also require the PIN |
-
-### S6. Facial expression adaptation (Milestone 5)
+### S4. MediaPipe skeleton interaction: Pose + DollarPy
 
 | Stage | Description |
 |---|---|
-| Initial state | Lina is answering questions; expression monitoring is on (teacher preference, guardian consent) |
-| User objective | Keep learning even when it gets hard |
-| User interaction | Lina answers two questions wrong and frowns |
-| Detection | Face crop analysed a few times per second (DeepFace, as in the course lab) |
-| Recognition | Over a stability window (e.g. 3 s) "sad/angry" is the majority with confidence ≥ threshold; cooldown not active |
-| Application action | Supportive adaptation: calm light-blue theme, message "Tricky one! Want a hint or a short break?", **Hint** and **Break** buttons (hand-hold) |
-| Visible feedback | Colour change, message, gentle sound (if sounds are on) |
-| Final outcome | Lina takes the hint and answers correctly. When neutral or happy is stable again, the theme returns to normal. Nothing is stored for grading |
+| Initial state | Same quiz in **🧍 Body moves**; skeleton drawn on the preview; pill "🧍 Body moves: swipe or circle" |
+| User objective | Lina wants to hear the question again, then answer "Cat" (the answer to the left of the highlighted one) |
+| User interaction | She draws a slow circle with her right hand, then swipes left and up |
+| Detection | MediaPipe Pose (browser, ~15 Hz, 33 landmarks) gives wrist and shoulder points; they stream over `/ws/gestures` |
+| Recognition | The backend normalises the wrist path by shoulder width and segments it. **DollarPy** → `circle` → `circle`; `line_h` + x decreased (mirrored) → `swipe_left`; `line_v` + upward → `swipe_up`. Raising the arm from rest is not a swipe |
+| Application action | Circle repeats the question; swipe left highlights "Cat"; swipe up chooses it |
+| Visible feedback | "🔄 Circle → Question repeated" (and spoken), "👈 Swipe left → Highlighted “Cat”", then correct/incorrect feedback |
+| Final outcome | Same as S3. Hand-hold still works as a fallback |
 
-### S7. Gaze heatmap and highlight (Milestone 5)
-
-| Stage | Description |
-|---|---|
-| Initial state | Question with four answer cards in a 2×2 layout; gaze calibrated (look at 5 dots) |
-| User objective | The interface supports where the child is attending (without moving buttons) |
-| User interaction | Omar looks mostly at the top-left area for several seconds |
-| Detection | Iris/pupil position per frame → screen coordinates; blinks and missing faces discarded |
-| Recognition | Window of valid samples (e.g. 10 s, minimum valid count) → share per region (TL, TR, BL, BR); TL above the dominance threshold |
-| Application action | **Option 3:** the element in the top-left region gets a soft glow/pulse. No buttons move |
-| Visible feedback | Glow around the top-left card |
-| Final outcome | Gaze points saved for the session; the teacher sees a heatmap over the real app screenshot (course `Heatmap.ipynb` method). Gaze is not treated as proof of interest or understanding |
-
-### S8. AR shapes on the desk (Milestone 4)
+### S5. Face identification and authorised registration
 
 | Stage | Description |
 |---|---|
-| Initial state | AR activity open; a printed image-target card lies on the desk (course lab: Unity + Vuforia image target) |
-| User objective | Find the shape the app asks for |
-| User interaction | The camera sees the card on the desk |
-| Detection | Image target detected and its pose estimated |
-| Recognition | Target ID → the activity's shape set |
-| Application action | A cube, a sphere and a pyramid appear anchored on the card; question "Find the pyramid!" |
-| Visible feedback | 3D objects stay on the desk as the camera moves; the chosen object bounces green or shakes |
-| Final outcome | Correct answer scored; next shape question. Card lost → objects hidden + "Show the card again" |
+| Initial state | Ms. Hana (signed in with her PIN) opens Lina's card on the Teacher page; Lina's guardian consent is recorded by the admin |
+| User objective | Lina should start as herself without typing; a child who is not registered gets nothing |
+| User interaction | Ms. Hana ticks the consent box, Lina looks at the camera → **Take photo & register** → **Check it works**. Later, Lina opens Player → **📷 Who am I?** |
+| Detection | One 480 px frame from the shared camera stream goes to the local backend; DeepFace finds faces (OpenCV detector, ≥ 48 px, confidence ≥ 0.5). No face / several faces → stop |
+| Recognition | SFace embedding compared with the photos in `registered_faces/students/<id>/` (cosine distance ≤ 0.55). **Known** → Lina's user ID; **unknown** → "Unknown User" |
+| Application action | Known student → her profile and context load (theme, levels, assigned questions). Known teacher/admin → name preselected on the PIN screen (the PIN is still required). Unknown → nothing opens |
+| Visible feedback | "🦊 Hello Lina!" / "Unknown User. Ask your teacher to register you." / "Recognised as Lina (distance 0.31)" on the Teacher page |
+| Final outcome | Lina plays with her own content. Her photos stay on the school computer and are deleted with "Delete face photos" or when her account is deleted |
+
+### S6. Facial expression adaptation (mood helper)
+
+| Stage | Description |
+|---|---|
+| Initial state | Lina is in a quiz; the **Mood helper** is on (Comfort, with consent); pill "🙂 Mood helper on" |
+| User objective | Keep learning when it gets hard |
+| User interaction | After two wrong answers Lina frowns for several seconds |
+| Detection | One frame every 1.5 s → DeepFace expression model (course `facial-expression.ipynb`), local |
+| Recognition | Expressions are grouped into happy / sad / angry / neutral. The state changes only when **3 of the last 4** observations agree, average confidence ≥ 0.35, and 15 s have passed since the last change. These are uncertain observations, not confirmed emotions |
+| Application action | Sad → calm light-blue theme + supportive sentence; angry → "This one is tricky. Want some help?" with **Hint** (greys out one wrong answer), **Break** (pauses) or **I'm OK**; happy → praise and a sound |
+| Visible feedback | Colour change and the banner |
+| Final outcome | Lina takes the hint and answers. Back to normal after neutral is stable or 10 s without a face. Turning the helper off restores her own theme at once. Nothing is stored; scores are unaffected |
+
+### S7. Gaze: calibration, regions, highlight, heatmap (eye helper)
+
+| Stage | Description |
+|---|---|
+| Initial state | Comfort → **Eye helper** on → **⭐ Calibrate**: Omar looks at 9 stars (≈1.8 s each) |
+| User objective | The screen gently supports the part Omar is looking at, without moving anything |
+| User interaction | During a question Omar looks mostly at the top-right quarter for about 10 s |
+| Detection | MediaPipe Face Landmarker (478 points incl. iris) at ~15 Hz on the shared stream; blinks (lid openness < 0.16) and missing faces are not observations |
+| Recognition | Iris offsets + head position → screen point through the calibration (ridge regression). In a 10 s window a region is dominant only with ≥ 60 valid samples, ≥ 50 % valid, ≥ 40 % share and a 10-point lead over the next region |
+| Application action | The top-right quarter gets a soft glow; nothing moves or is selected |
+| Visible feedback | Glow; with **🗺️ Gaze map** a heat overlay over the real page and the share per region |
+| Final outcome | The teacher can save the points and draw the course `Heatmap.ipynb` KDE over a screenshot (`tools/gaze_heatmap.py`). Gaze is not treated as interest, understanding or preference |
+
+### S8. AR shapes on the desk (Shape Quest)
+
+| Stage | Description |
+|---|---|
+| Initial state | The Unity AR app is open on a phone/webcam; the printed course image target `8q9pe` lies on the table |
+| User objective | Lina wants to find the shape the app asks for |
+| User interaction | She points the camera at the card, then taps a shape |
+| Detection | Vuforia detects the image target (database `HCI`) and its pose |
+| Recognition | Target `8q9pe` found → tracking status "tracked"; a tap is a raycast onto one of the shapes |
+| Application action | 3 shapes (4 at Medium/Hard, level optionally loaded from `/api/context/{id}`) stand on the card; question "Tap the ball!"; the tapped shape is checked |
+| Visible feedback | Correct: it jumps and spins, star +1. Wrong: it shakes and says "That is the cube. Try again!". Card lost: "Card lost: point the camera at the stones card" and taps are ignored |
+| Final outcome | Next question. Status: **implemented, not built or run** (Unity not installed on the development PC) |
+
+### S9. Comparing techniques in the experiment (automatic logging)
+
+| Stage | Description |
+|---|---|
+| Initial state | A consented participant (ID P03, order Object → Skeleton) starts at `/?participant=P03&technique=object`; the badge "● Experiment P03 · object · recording" is visible |
+| User objective | The team wants comparable measures of both techniques without recording video or names |
+| User interaction | P03 practises one Science round, then does the measured Math round with object moves, answers S1–S5, then repeats with body moves |
+| Detection | Every movement report (recognised / rejected / ignored), command and quiz event is captured in the browser |
+| Recognition | The logger keeps only the ID, technique, times and results (names, user IDs and images are dropped by the backend) |
+| Application action | Events are sent every 2 s to `/api/experiment/log` and appended to `backend/sessions/P03.jsonl` (local, gitignored) |
+| Visible feedback | The badge; the game itself behaves normally |
+| Final outcome | `evaluation/summarize_sessions.py` fills the logged cells of the workbook; observer and questionnaire cells are typed; the workbook and `evaluation/anova.py` compute the repeated-measures ANOVA |
 
 ---
 

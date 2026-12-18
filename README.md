@@ -65,6 +65,12 @@ The PINs are demo values only. Create a real admin with
 `python -m tools.init_db --admin "Name" --pin 1234` and choose your own PIN.
 Teachers and admins sign in at `http://localhost:5173/teacher` (link on the home screen).
 
+**Documentation map:** `INSTALL.md` (all dependencies, optional features) · `MANUAL_TESTING.md`
+(real webcam / object / face / AR / experiment steps, verification levels) · `docs/TA_DEMO_GUIDE.md`
+(demo per requirement) · `docs/TRACEABILITY.md` (requirement → code → test → evidence) ·
+`docs/HEURISTIC_EVALUATION.md` · `evaluation/EXPERIMENT_PROTOCOL.md` · `MORNING_HANDOVER.md`
+(what is done and what needs people).
+
 See `CONTRIBUTING.md` for the branch workflow, `PROJECT_STATUS.md` for requirement status and
 `docs/TASK_DISTRIBUTION.md` for who works on which branch and files.
 
@@ -78,13 +84,21 @@ See `CONTRIBUTING.md` for the branch workflow, `PROJECT_STATUS.md` for requireme
 | Movement gestures (wave, circle) | DollarPy ($P recognizer) on shoulder-normalised wrist paths | `backend/app/trajectory.py`, `dollar.py`, `classifier.py` |
 | Player identification | Bluetooth: Computer Bluetooth (Bleak), Web Bluetooth, or Demo | `frontend/src/bluetooth/`, `backend/app/ble.py` |
 | Context-aware learning | Deterministic level rules per player and subject; SQLite through SQLAlchemy | `frontend/src/learning/`, `backend/app/progress.py` |
+| Interaction techniques | Hand-hold, body moves (MediaPipe Pose + DollarPy), object moves (YOLO11n + tracker + DollarPy), one command dispatcher | `frontend/src/interaction/`, `backend/app/strokes.py`, `vision.py` |
+| Face identification + mood helper | DeepFace (SFace embeddings; expression model), local only | `backend/app/face.py`, `frontend/src/face/` |
+| Eye helper (gaze) | MediaPipe Face Landmarker iris points, 9-point calibration, 4 regions, heatmap | `frontend/src/gaze/`, `backend/tools/gaze_heatmap.py` |
+| AR Shape Quest | Unity 2021.3 + Vuforia image target (separate app) | `ar/` |
+| Evaluation | Anonymous experiment logging, Excel workbooks, repeated-measures ANOVA | `backend/app/experiment.py`, `evaluation/` |
 
 **MediaPipe.** `@mediapipe/tasks-vision` runs in the browser on one shared camera stream. The WASM
 files are copied from `node_modules` into `public/mediapipe` before `dev`/`build`. The two `.task`
 models are downloaded at runtime from Google's MediaPipe storage, so the first start needs
 internet; set `VITE_HAND_MODEL_URL` / `VITE_POSE_MODEL_URL` to self-host them. Landmarks are
 smoothed with a One-Euro filter. The cursor, dwell and scroll run locally and never wait for the
-network. No camera images leave the browser; only landmark numbers are sent to the backend.
+network. In hand and body mode only landmark numbers are sent to the backend. Object mode sends
+small 320 px frames, and face sign-in / the mood helper send single 480 px photos, **only to the
+local backend** on this computer; nothing goes to an external service and nothing is stored except
+face reference photos registered with consent.
 
 **Requirements:** Node.js 20+ (tested with 22.17), Python 3.11+ (tested with 3.13), Chrome or Edge,
 a webcam, and optionally a Bluetooth adapter. Tested on Windows 11.
@@ -329,6 +343,7 @@ pages until the child has scrolled once.
 Development only (stripped from production builds):
 - `?dev=1` or Ctrl+Shift+D: mouse moves the cursor and clicks work.
 - `?sim=1`: a simulated hand and body driven from the console through `window.__movemindSim`.
+- `?participant=P01`: anonymous experiment logging (`evaluation/EXPERIMENT_PROTOCOL.md`).
 - `?diag=1` or Ctrl+Shift+L: diagnostics panel with live hand (21) and body (33) landmarks,
   frame rate and inference times. The raw per-frame feed is on `window.__movemindFeed`.
 - `/dev/gestures`: reachable by hand-hold from the HCI Design Rationale page (**🧪 Gesture Lab
@@ -343,10 +358,20 @@ movement classification or streaming. A body-model failure never affects hand co
 
 ### Gestures in the game
 
-The student app is controlled only by point-and-hold (select, answer, Next Question, navigation) and
-open-palm vertical movement (scroll). DollarPy movement gestures (waves, circles) **do not trigger any
-action** in the student app: they were not reliable enough on the real webcam. DollarPy recognition still
-runs in the backend and is shown in the Gesture Lab and the developer diagnostics panel.
+Three interaction techniques, chosen in Comfort → "How do you want to play?" (or `?technique=`):
+
+| Technique | Input | Recognition |
+|---|---|---|
+| ✋ Hand hold (default) | Point and hold on a button; open palm to scroll | MediaPipe Hands + dwell |
+| 🧍 Body moves | Arm swipes and circles | MediaPipe Pose → wrist trajectory → DollarPy ($P) shape + direction from the ordered points |
+| ⚽ Object moves | Swipes and circles with a ball, fruit, cup or bottle | YOLO11n + centroid tracker → object trajectory → the same DollarPy recognizer |
+
+Body and object moves share one vocabulary and one dispatcher (`src/interaction/commands.ts`):
+👈/👉 swipe = highlight the previous/next card or answer, 👆 swipe up = open / choose / next,
+🔄 circle = repeat the question, 👇 swipe down = scroll. Hand-hold keeps working in every mode.
+A movement the recognizer cannot read shows "I didn't catch that…" (heuristic evaluation H-02).
+Waves are recognised but not mapped to an action. Real-webcam testing of body and object moves is
+still to be done (`MANUAL_TESTING.md` §1–§2).
 
 ### Camera recovery
 
@@ -355,6 +380,8 @@ plugged in, because hand control is not available while the camera is off. A den
 resumes on its own once a grown-up allows it in the browser.
 
 ## Demonstration guide
+
+The full guide per assessment requirement is `docs/TA_DEMO_GUIDE.md`. Short version for the base app:
 
 1. Start the backend and `npm run dev`, then open `http://localhost:5173` in Chrome/Edge and allow
    the camera once (grown-up step).
@@ -412,7 +439,14 @@ frontend/src
   pages/        Welcome, CameraSetup, Category, Gameplay, Results, Rationale, GestureLab (dev only)
 backend/app     FastAPI: main (health, questions, sessions), realtime (/ws/gestures), trajectory + dollar +
                 classifier (DollarPy), progress (SQLite), ble (Bleak), gesture_templates/
-backend/tools   template generator, add_template, calibrate, real_eval
+backend/tools   template generator, add_template, calibrate, real_eval, download_models, gaze_heatmap
+frontend/src/interaction  technique store, command dispatcher, gesture feedback
+frontend/src/vision       object technique client (/ws/vision)
+frontend/src/face, gaze   face sign-in, mood helper, eye helper
+frontend/src/experiment   anonymous experiment logging (?participant=P01)
+backend/app     … strokes (shared DollarPy recognizer), vision (YOLO), face, experiment
+evaluation/     workbooks, ANOVA, log summariser, experiment protocol
+ar/             Unity + Vuforia AR app (scripts only; Unity project files are not committed)
 backend/tests   pytest suite
 backend/recordings  real webcam wrist trajectories (numbers only, no images) used for templates/validation;
                     private, not in Git (tools/real_eval.py needs your own recordings)
@@ -420,27 +454,10 @@ backend/recordings  real webcam wrist trajectories (numbers only, no images) use
 
 ## Status
 
-"Simulated" means a scripted hand: a synthetic 21-point landmark sequence fed through the real
-pose classifier, scroller and dwell engine in the browser. It does not use a real webcam or the
-MediaPipe model.
+Requirement status, evidence and test counts are kept in **`PROJECT_STATUS.md`** (single source of
+truth) and the traceability matrix in `docs/TRACEABILITY.md`. Verification levels (implemented /
+simulated-tested / physically verified / unverified) are explained in `MANUAL_TESTING.md`.
 
-| Area | State |
-|---|---|
-| Every screen and navigation path by pointing + dwell, incl. Gesture Lab entry/Back/Home (camera stream unchanged) | Verified with a simulated hand |
-| Open-palm scrolling | Verified with a simulated hand (Rationale page scrolled 322 px) |
-| Body skeleton, shared stream, feed | Unit-tested + verified with a simulated body |
-| DollarPy on **real webcam** recordings (held-out validation, 68 right waves / 364 negatives) | 32/68 waves recognised, 5 false `wave_left`; circles 0/3; left waves too few to judge |
-| Waves cannot trigger actions in the app | Verified: a real recorded wave replayed through the simulated body was recognised by backend DollarPy (`wave_right`, 0.58 / 0.61) during answer feedback, and the question, page and scroll position did not change |
-| Computer Bluetooth API + panel | Endpoints unit-tested with a fake scanner. **Real radio on this PC:** Bleak scan via the API found 2 nearby unnamed devices; scan started, device picked and linked to a new UserID by hand-hold; after a reload the same device was recognised and the player loaded with no input. The devices were unidentified nearby gadgets, not a dedicated wristband, so long-term address stability is unverified |
-| Computer Bluetooth mode needs no physical click | Verified: all controls on the page and panel are dwell targets. Repeated on the final check: hand-hold scan → device card → new player Lion (MM-3A7Q) loaded. A 5 s scan sometimes finds nothing, because nearby devices with random addresses advertise only now and then; scan again |
-| Web Bluetooth chooser from a hand-hold | **Not possible.** Tested in Chromium 152: `requestDevice()` without a real user activation throws `SecurityError: Must be handling a user gesture`. A MediaPipe dwell is not a trusted input event, so it never grants activation. The app shows this message and points to Computer Bluetooth |
-| Context-aware learning + SQLite | Unit-tested; verified in the browser (levels, per-player progress, restored after backend restart) |
-| Frontend tests (`npm test`) | 60 passing |
-| Backend tests (`python -m pytest`) | 58 passing |
-| MediaPipe on real people, GPU load | Real-webcam use was only for DollarPy recordings; full gameplay with a real webcam not formally tested |
-| Browser Bluetooth with a real BLE device (chooser, GATT, `device.id`) | **Not verified with real hardware** |
-| Camera permission | Denied/blocked path verified; automatic retry not yet tested by unplugging a real webcam |
-| Object recognition | Not implemented |
-
-Asset note: `src/assets/hand-cursor.png` (from the Figma file) carries a faint stock-site watermark;
-replace it with a licensed asset before publishing.
+Historical real-webcam result kept for reference (DollarPy hand-wave templates, one adult, held-out
+recordings): 32/68 right waves recognised, 5/364 false accepts, circles 0/3. Waves are not mapped to
+any action in the game.

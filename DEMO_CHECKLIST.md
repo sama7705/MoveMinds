@@ -26,7 +26,7 @@
 
 ## Say clearly
 
-- Waves are shown in the Gesture Lab only; they control nothing in the game (not reliable enough)
+- Full per-requirement demo: `docs/TA_DEMO_GUIDE.md`. Body and object moves (swipes, circle) control the game; waves do not
 - Chrome cannot open its Bluetooth chooser from a hand-hold (needs a trusted click), so Computer Bluetooth is the hands-free path
 - DollarPy score is a similarity, not a probability. Real-webcam validation: 32/68 waves, 5/364 false accepts (one adult)
 - Computer Bluetooth identifies a device by its advertising address; it does not pair. Phones with random addresses may not be recognised again
