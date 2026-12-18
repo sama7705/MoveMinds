@@ -1,0 +1,6 @@
+# Optional: face identification + facial expression (DeepFace, as in lab/facial-expression.ipynb).
+# Large download (TensorFlow). All processing is local; no image leaves this computer.
+-r requirements.txt
+deepface>=0.0.93
+tf-keras>=2.16
+opencv-python>=4.8

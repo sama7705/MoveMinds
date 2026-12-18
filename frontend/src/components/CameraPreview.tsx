@@ -5,9 +5,16 @@ import { useCamera } from '../camera/CameraContext';
 import { LandmarkOverlay } from './LandmarkOverlay';
 import { useComfort } from '../settings/ComfortContext';
 import { cn } from '../lib/cn';
+import { interactionStore } from '../interaction/commands';
+import { useStoreSelector } from '../gesture/store';
+import { ObjectOverlay } from '../vision/ObjectOverlay';
+import { visionStore } from '../vision/VisionClient';
 
 /** Size shared with the layout so page content can reserve room for the dock. */
 export const PREVIEW_SIZE = { width: '17.5rem', height: '9.75rem' };
+/** Object mode shows YOLO boxes and labels, so the preview is larger. */
+// Larger than the hand preview so boxes and labels are readable, but never more than ~45% of a small screen.
+const OBJECT_PREVIEW_SIZE = { width: 'min(28rem, 45vw)', height: 'min(15.75rem, 25.3vw)' };
 
 /**
  * The one small “CAMERA LIVE” preview. Mounted once by AppLayout in the bottom-right dock,
@@ -19,6 +26,8 @@ export function CameraPreview() {
   const { stream } = useCamera();
   const { settings } = useComfort();
   const videoRef = useRef<HTMLVideoElement>(null);
+  const objectMode = useStoreSelector(interactionStore, (s) => s.technique === 'object');
+  const vision = useStoreSelector(visionStore, (s) => (s.inferenceMs != null ? `YOLO ${Math.round(s.inferenceMs)} ms · ${s.fps.toFixed(0)} fps` : ''));
 
   useEffect(() => {
     const video = videoRef.current;
@@ -31,7 +40,7 @@ export function CameraPreview() {
     <div
       data-dwell-block
       className="pointer-events-auto relative shrink-0 overflow-hidden rounded-3xl bg-lilac shadow-sm"
-      style={PREVIEW_SIZE}
+      style={objectMode ? OBJECT_PREVIEW_SIZE : PREVIEW_SIZE}
       aria-label={stream ? 'Your camera preview' : 'Camera is off'}
       role="img"
     >
@@ -41,7 +50,11 @@ export function CameraPreview() {
         playsInline
         className={cn('h-full w-full object-cover', settings.mirror && '-scale-x-100', !stream && 'hidden')}
       />
-      {stream && <LandmarkOverlay videoRef={videoRef} compact />}
+      {stream && !objectMode && <LandmarkOverlay videoRef={videoRef} compact />}
+      {stream && objectMode && <ObjectOverlay mirrored={settings.mirror} />}
+      {stream && objectMode && vision && (
+        <span className="absolute bottom-2 left-3 rounded bg-white/80 px-2 text-[0.8rem] font-semibold text-ink">{vision}</span>
+      )}
       {!stream && (
         <div className="absolute inset-0" aria-hidden>
           <img src={avatarImg} alt="" className="absolute bottom-0 right-16 h-[7.5rem] w-[7.5rem] object-contain object-bottom" />

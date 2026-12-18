@@ -29,3 +29,6 @@ backend/registered_faces/
 registered_faces/
 backend/sessions/
 *.pt
+
+# Downloaded pretrained models (YOLO, DeepFace)
+backend/models/

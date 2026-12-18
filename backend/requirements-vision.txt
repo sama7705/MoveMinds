@@ -1,0 +1,4 @@
+# Optional: object interaction technique (YOLO + tracking). Large download (PyTorch CPU).
+-r requirements.txt
+ultralytics>=8.3  # YOLO11n detection + ByteTrack tracking (lab/YOLOV11.ipynb)
+opencv-python>=4.8
