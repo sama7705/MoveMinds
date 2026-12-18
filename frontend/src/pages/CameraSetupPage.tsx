@@ -12,6 +12,7 @@ import { useStoreSelector } from '../gesture/store';
 import { cn } from '../lib/cn';
 import { playSound } from '../lib/sound';
 import { useComfort } from '../settings/ComfortContext';
+import { interactionStore, TECHNIQUE_INFO } from '../interaction/commands';
 
 function CheckRow({ done, label }: { done: boolean; label: string }) {
   return (
@@ -43,6 +44,7 @@ const TRACKING_HINT: Record<string, string> = {
 
 export function CameraSetupPage() {
   const navigate = useNavigate();
+  const technique = useStoreSelector(interactionStore, (st) => st.technique);
   const { status, stream } = useCamera();
   const { settings } = useComfort();
   const { store, setCalibrated } = useGesture();
@@ -141,6 +143,14 @@ export function CameraSetupPage() {
                 <CheckRow done={handDetected} label={tracking === 'lost' || tracking === 'recalibrate' ? 'Hand lost — raise it again' : 'Hand detected'} />
               </ul>
             </div>
+
+            {/* Heuristic evaluation H-03: in Body or Object mode, say which moves the game uses. */}
+            {technique !== 'hand' && (
+              <p data-testid="setup-technique-note" className="rounded-[1.5rem] bg-sun-soft px-6 py-4 text-[1.05rem] text-ink">
+                {TECHNIQUE_INFO[technique].icon} <b>{TECHNIQUE_INFO[technique].label}</b> is on. In the game: 👈 👉 swipe to pick an answer, 👆 swipe up to choose,
+                🔄 circle to hear the question again{technique === 'object' ? ' (draw the circle slowly)' : ''}. Holding your hand on a button still works.
+              </p>
+            )}
 
             <ol className="flex flex-col gap-2.5 rounded-[1.75rem] bg-white px-7 py-6 text-[1.1rem] text-ink">
               {['Stand in the camera frame', 'Move your hand toward the target', 'Hold until the circle fills'].map((t, i) => (

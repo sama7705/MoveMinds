@@ -57,12 +57,15 @@ export function FaceRegistration({ userId, name, registered, onChanged }: { user
       throw new Error(identifyMessage(r));
     });
 
-  const forget = () =>
-    run(async () => {
+  const forget = () => {
+    // Heuristic evaluation H-06: confirm like every other delete in the staff pages.
+    if (!window.confirm(`Delete all face photos of ${name}? Face sign-in stops working until you register again.`)) return;
+    return run(async () => {
       await staffApi.forgetFace(userId);
       onChanged();
       return 'Face photos deleted.';
     });
+  };
 
   return (
     <div className="mt-3 rounded-2xl bg-canvas p-4" data-testid={`face-${userId}`}>

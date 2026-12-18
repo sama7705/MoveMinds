@@ -168,7 +168,18 @@ function PreferencesForm({ student, onSaved }: { student: StudentRow; onSaved: (
       </label>
       <label className="flex items-center gap-3 text-[0.95rem]">
         <span className="w-40">Hold time to select</span>
-        <input className={cn(input, 'w-28')} type="number" min={300} max={10000} step={100} value={p.dwellMs} onChange={(e) => setP({ ...p, dwellMs: Number(e.target.value) })} /> ms
+        {/* Heuristic evaluation H2: teachers think in seconds, not milliseconds (stored as ms). */}
+        <input
+          className={cn(input, 'w-24')}
+          type="number"
+          min={0.3}
+          max={10}
+          step={0.1}
+          value={p.dwellMs / 1000}
+          onChange={(e) => setP({ ...p, dwellMs: Math.round(Number(e.target.value) * 1000) })}
+          aria-label="Hold time to select, in seconds"
+        />{' '}
+        seconds
       </label>
       <label className="flex items-center gap-3 text-[0.95rem]">
         <input type="checkbox" checked={p.largeTargets} onChange={(e) => setP({ ...p, largeTargets: e.target.checked })} /> Bigger targets (accessibility)

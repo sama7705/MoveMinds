@@ -411,7 +411,7 @@ def login(body: LoginIn):
     with Session(engine()) as db:
         prof, player = db.get(Profile, body.userId), db.get(Player, body.userId)
         if not prof or not player or prof.role not in ("teacher", "admin") or not check_pin(body.pin, prof.pin_hash):
-            raise HTTPException(401, "Wrong user or PIN")
+            raise HTTPException(401, "Wrong user or PIN. Check the name and try again; an administrator can set a new PIN.")
         token = secrets.token_urlsafe(24)
         TOKENS[token] = body.userId
         return {"token": token, "user": user_out(db, player)}

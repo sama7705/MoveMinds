@@ -153,6 +153,11 @@ LIMITATIONS = """## Limitations (n = 5)
 
 
 def main(argv: list[str] | None = None) -> int:
+    import sys
+
+    for stream in (sys.stdout, sys.stderr):  # Windows cp1252 consoles cannot print "≥", "η"
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--workbook", type=Path, default=HERE / "MoveMinds_Experiment.xlsx")
     ap.add_argument("--out", type=Path, default=HERE / "output")

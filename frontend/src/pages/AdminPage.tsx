@@ -138,7 +138,7 @@ function RegisterForm({ teachers, onCreated }: { teachers: UserRow[]; onCreated:
           <input className={input} type="password" inputMode="numeric" autoComplete="new-password" pattern="\d{4,8}" value={pin} onChange={(e) => setPin(e.target.value)} required />
         </label>
       )}
-      <p className="text-[0.85rem] text-muted">Face registration is added with the face identification feature (Milestone 5) and will also require consent.</p>
+      <p className="text-[0.85rem] text-muted">Face sign-in is optional: after registering, open “Register face” on the user’s card below. It asks for consent again and never replaces the PIN.</p>
       <div>
         <button className={btnPrimary} disabled={role === 'student' && !consent}>
           Register

@@ -2,6 +2,7 @@ import { clearGazeMap, exportGazePoints, gazeStore, setEyeHelper } from '../gaze
 import { moodStore, setMoodHelper } from '../face/mood';
 import { useEffect, type ReactNode } from 'react';
 import { DEV_TOOLS } from '../config';
+import { useCamera } from '../camera/CameraContext';
 import { DWELL_OPTIONS, useComfort, type ComfortSettings } from '../settings/ComfortContext';
 import { useGesture } from '../gesture/GestureContext';
 import { cn } from '../lib/cn';
@@ -52,6 +53,7 @@ export function ComfortPanel() {
   const eye = useStoreSelector(gazeStore, (g) => g);
   const { engine } = useGesture();
   const technique = useStoreSelector(interactionStore, (s) => s.technique);
+  const camera = useCamera();
 
   // Opening or closing the dialog cancels any dwell so nothing behind/inside it fires by accident.
   useEffect(() => {
@@ -100,6 +102,29 @@ export function ComfortPanel() {
               ))}
             </div>
           </div>
+          {/* Requirement 10: camera start/stop. Off stops every camera feature at once (privacy / a break).
+              Turning it on again also accepts a mouse or touch click, because hand control needs the camera. */}
+          <Row
+            title="Camera"
+            hint={
+              camera.status === 'active'
+                ? 'On. Turn it off for a break or for privacy: hand, body, object, mood and eye features all stop.'
+                : 'Off. A grown-up can turn it on again with the mouse or by touch.'
+            }
+          >
+            {camera.status === 'active' ? (
+              <Choice label="⏸ Turn off" onSelect={camera.stop} />
+            ) : (
+              <DwellButton
+                onSelect={() => void camera.start()}
+                adultClick
+                data-testid="camera-on"
+                className="min-h-[3.5rem] min-w-[5rem] rounded-2xl bg-brand px-4 text-[1.1rem] font-semibold text-white"
+              >
+                ▶ Turn on
+              </DwellButton>
+            )}
+          </Row>
           <Row
             title="Mood helper (camera)"
             hint="Optional. The camera guesses your expression and the screen can cheer you on, calm down or offer help. It can be wrong, keeps nothing and never changes your score."
