@@ -4,6 +4,7 @@ import { useActivePlayer } from '../bluetooth/BluetoothContext';
 import { useStoreSelector } from '../gesture/store';
 import { readRaw, writeJSON } from '../lib/storage';
 import { useComfort } from '../settings/ComfortContext';
+import { classSelection } from './classSelection';
 import { LearningController, type LearningSnapshot } from './LearningController';
 
 const LearningContext = createContext<LearningController | null>(null);
@@ -16,7 +17,11 @@ export function LearningProvider({ children }: { children: ReactNode }) {
   const [controller] = useState(
     () => new LearningController({ read: (kind, key) => readRaw(kind, key), write: (kind, key, value) => writeJSON(kind, key, value) }, progressApi),
   );
-  const player = useActivePlayer();
+  // A student picked from the class list (teacher "Open student view", or the child's own pick)
+  // wins over the Bluetooth player for this tab.
+  const btPlayer = useActivePlayer();
+  const classStudent = useStoreSelector(classSelection, (s) => s.student);
+  const player = classStudent ?? btPlayer;
   const { settings, update } = useComfort();
 
   // Player identified by their device (or gone) → switch whose progress and settings are used.
@@ -42,6 +47,19 @@ export function LearningProvider({ children }: { children: ReactNode }) {
     const { devMode: _devMode, ...comfort } = settings;
     controller.saveComfort(comfort);
   }, [settings, controller]);
+
+  // The student's own interface theme (from their stored context), on the whole page.
+  const theme = useStoreSelector(controller.store, (s) => s.context?.preferences.theme ?? 'default');
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  // Teacher changes are picked up when the student comes back to the app window.
+  useEffect(() => {
+    const onFocus = () => void controller.refreshContext();
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, [controller]);
 
   useEffect(() => {
     if (import.meta.env.DEV) (window as unknown as { __movemindLearning?: LearningController }).__movemindLearning = controller;

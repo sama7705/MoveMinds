@@ -4,7 +4,7 @@ import { DemoBluetoothAdapter } from '../bluetooth/demoBluetooth';
 import { EMPTY_STORE, type PlayerStore } from '../bluetooth/players';
 import { WebBluetoothAdapter } from '../bluetooth/webBluetooth';
 import { CATEGORIES, QUESTIONS, type CategoryId } from '../data/content';
-import { GUEST, LearningController, type KeyValue, type Learner, type ProgressApi } from './LearningController';
+import { GUEST, LearningController, type KeyValue, type Learner, type ProgressApi, type StudentContext } from './LearningController';
 import { applyRound, newSubjectProgress, pickForLevel } from './rules';
 
 const FOX: Learner = { userId: 'MM-FOX2', name: 'Fox', avatar: '🦊', guest: false };
@@ -186,5 +186,73 @@ describe('players and persistence', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe('individual student context (teacher assignments)', () => {
+  const ctxA: StudentContext = {
+    userId: 'MM-STDA',
+    name: 'Student A',
+    role: 'student',
+    teacherName: 'Demo Teacher',
+    preferences: { theme: 'mint', dwellMs: 1500, largeTargets: false, sounds: true },
+    subjects: ['shapes'],
+    levels: {},
+    questions: [{ id: 't7', subject: 'shapes', level: 'easy', prompt: 'Which shape has 3 sides?', choices: ['Triangle', 'Square'], answer: 'Triangle' }],
+    assignedByTeacher: true,
+  };
+  const ctxB: StudentContext = { ...ctxA, userId: 'MM-STDB', name: 'Student B', preferences: { ...ctxA.preferences, theme: 'sun' }, subjects: ['math'], levels: { math: 'hard' }, questions: [] };
+  const A: Learner = { userId: 'MM-STDA', name: 'Student A', avatar: '🦊', guest: false };
+  const B: Learner = { userId: 'MM-STDB', name: 'Student B', avatar: '🐼', guest: false };
+  const api = (byId: Record<string, StudentContext>): ProgressApi => ({
+    load: vi.fn(async () => null),
+    savePlayer: vi.fn(async () => undefined),
+    saveRound: vi.fn(async () => undefined),
+    loadContext: vi.fn(async (id: string) => byId[id] ?? null),
+  });
+
+  it('assigned questions come first, then the level pool fills the round', async () => {
+    const c = new LearningController(memoryKV(), api({ 'MM-STDA': ctxA }));
+    await c.setLearner(A);
+    expect(c.store.get().context?.preferences.theme).toBe('mint');
+    const r = c.startRound('shapes', 5);
+    expect(r.assigned).toBe(1);
+    expect(r.questions).toHaveLength(5);
+    expect(r.questions[0]).toMatchObject({ id: 't7', prompt: 'Which shape has 3 sides?', choices: ['Triangle', 'Square'] });
+    expect(r.questions.slice(1).every((q) => q.level === 'easy' && !q.id.startsWith('t'))).toBe(true);
+    // the teacher question is only used in its own subject
+    expect(c.startRound('math', 5).assigned).toBe(0);
+  });
+
+  it("a teacher's fixed level overrides the adaptive level, per student", async () => {
+    const c = new LearningController(memoryKV(), api({ 'MM-STDA': ctxA, 'MM-STDB': ctxB }));
+    await c.setLearner(B);
+    expect(c.levelFor('math')).toEqual({ level: 'hard', byTeacher: true });
+    const r = c.startRound('math', 5);
+    expect(r.level).toBe('hard');
+    expect(r.questions.every((q) => q.level === 'hard')).toBe(true);
+    await c.setLearner(A);
+    expect(c.levelFor('math')).toEqual({ level: 'easy', byTeacher: false });
+    expect(c.store.get().context?.subjects).toEqual(['shapes']);
+  });
+
+  it('keeps the last context offline and has none for guests', async () => {
+    const kv = memoryKV();
+    const online = new LearningController(kv, api({ 'MM-STDA': ctxA }));
+    await online.setLearner(A);
+    const offline = new LearningController(kv, { ...api({}), loadContext: vi.fn(async () => Promise.reject(new Error('offline'))) });
+    await offline.setLearner(A);
+    expect(offline.store.get().context?.questions[0].id).toBe('t7');
+    await offline.setLearner(null);
+    expect(offline.store.get().context).toBeNull();
+  });
+
+  it('refreshContext picks up a teacher change', async () => {
+    const byId = { 'MM-STDA': ctxA };
+    const c = new LearningController(memoryKV(), api(byId));
+    await c.setLearner(A);
+    byId['MM-STDA'] = { ...ctxA, questions: [{ ...ctxA.questions[0], prompt: 'Which shape has 4 equal sides?' }] };
+    await c.refreshContext();
+    expect(c.startRound('shapes', 5).questions[0].prompt).toBe('Which shape has 4 equal sides?');
   });
 });

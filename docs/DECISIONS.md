@@ -11,3 +11,8 @@
 | 2026-12-18 | Shared gesture vocabulary: Swipe_Left/Right = choose left/right card, Swipe_Up = next, Swipe_Down = scroll, Circle = repeat question | Makes the two techniques comparable (Scenarios S3/S4); final check in Milestone 3 |
 | 2026-12-18 | Raw recordings, DB, faces, experiment data excluded from Git | Privacy of children |
 | 2026-12-18 | AR: course technique is Unity + Vuforia (separate app); integration approach decided in Milestone 4 | `No Device Attached.docx`, Unity package |
+| 2026-12-18 | Context stored per student in SQLite (`profiles`, `content_items`, `assignments`, `settings`) next to `players` | Requirement 1–2; reuses the existing database and player IDs |
+| 2026-12-18 | Teacher/admin sign-in = name + PIN (salted PBKDF2), tokens in memory | Privileged access never automatic; no new dependency |
+| 2026-12-18 | Students pick themselves from the class list or Bluetooth; class list wins in that tab | Gives schools without wristbands a way in; Bluetooth kept |
+| 2026-12-18 | The lab "Boy/Girl" example contexts were not used; context = what the teacher assigns + preferences | No gender data is needed for learning; less personal data about children |
+| 2026-12-18 | Teacher and admin pages use the default theme and mouse cursor | Adults' desk task; the student theme stays the child's |

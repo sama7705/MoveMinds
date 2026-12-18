@@ -63,7 +63,7 @@ export function RationalePage() {
       </div>
 
       <section className="mt-12">
-        <SectionHead eyebrow="PHASE 1 • HCI PRINCIPLES" title="HCI Design Principles" sub="Where each Lab 2 usability principle appears in MoveMind, and why it matters." />
+        <SectionHead eyebrow="PHASE 1 • HCI PRINCIPLES" title="HCI Design Principles" sub="Where each Lab 2 usability principle appears in MoveMinds, and why it matters." />
         <ol className="mt-10 flex flex-col gap-4">
           {PRINCIPLES.map((p, i) => (
             <li key={p.title} className="grid grid-cols-[4rem_1fr] items-start lg:grid-cols-[4rem_1fr_1.45fr] gap-6 rounded-[1.5rem] bg-white px-5 py-6">

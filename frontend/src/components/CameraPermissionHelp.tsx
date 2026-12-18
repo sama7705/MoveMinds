@@ -31,7 +31,7 @@ export function CameraPermissionHelp({ className }: { className?: string }) {
           <p className="mt-2 text-[1.15rem] leading-relaxed text-ink">{errorMessage}</p>
           <p className="mt-1 text-[0.95rem] text-muted">
             Hand control is paused while the camera is off. The browser's own camera prompt and settings can only be
-            answered by a grown-up with a mouse, touch or keyboard; MoveMind never needs them during play.
+            answered by a grown-up with a mouse, touch or keyboard; MoveMinds never needs them during play.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <DwellButton

@@ -42,6 +42,26 @@ mouse mode, or `?sim=1` for a simulated hand (no webcam needed).
 - **Private data never in Git:** database, raw recordings (`backend/recordings/`), registered faces,
   experiment data, `.env` files, model weights (`*.pt`). See `.gitignore`.
 
+### Demo accounts (anonymous, for demonstrations only)
+
+```powershell
+cd backend
+$env:MOVEMIND_DB = "data/demo.db"           # keeps the demo apart from your real database
+python -m tools.init_db --reset --demo
+uvicorn app.main:app --port 8000            # same terminal, so MOVEMIND_DB applies
+```
+
+| User ID | Name | Role | PIN | Context |
+|---|---|---|---|---|
+| MM-ADM1 | Demo Admin | admin | 2468 | — |
+| MM-TCH1 | Demo Teacher | teacher | 1357 | Teacher of Student A and B |
+| MM-STDA | Student A 🦊 | student | — | Mint theme |
+| MM-STDB | Student B 🐼 | student | — | Sun theme |
+
+The PINs are demo values only. Create a real admin with
+`python -m tools.init_db --admin "Name" --pin 1234` and choose your own PIN.
+Teachers and admins sign in at `http://localhost:5173/teacher` (link on the home screen).
+
 See `CONTRIBUTING.md` for the branch workflow and `PROJECT_STATUS.md` for requirement status.
 
 ## Overview
@@ -244,6 +264,46 @@ level shows on the subject cards and during play. The results screen says why th
 - **Offline copy:** a copy per UserID stays in localStorage, so the app keeps working without the
   backend.
 - **Guest progress:** kept in sessionStorage (this tab only) and never uploaded.
+
+## Roles, teacher and admin interfaces (Phase 2)
+
+Three roles: **student** (gestures only), **teacher** and **admin** (mouse and keyboard, PIN sign-in).
+Unknown users never get privileges: anyone without a profile is a student, and only an admin can
+make someone a teacher or admin. Face identification (later milestone) will never be enough on its own
+to open these pages.
+
+**Stored per student (backend `app/context.py`, SQLite):** role, teacher, guardian consent, theme,
+comfort preferences, assigned subjects, a level fixed by the teacher (or adaptive), and the teacher's
+own questions. The student app reads it from `GET /api/context/{userId}` and it changes what the
+child sees:
+
+- only the assigned subjects are shown, with a "Your teacher chose these activities" banner;
+- the teacher's questions come first in the round, marked "📝 From your teacher";
+- a fixed level overrides the adaptive level ("set by teacher");
+- the theme colours and comfort settings (dwell time, large targets, sounds) are applied.
+
+A student with no assignments sees every subject at their adaptive level.
+
+| Page | Who | What |
+|---|---|---|
+| `/teacher` | teacher, admin | Students (progress, preferences, "Open student view"), My questions (create, edit, delete), Assignments (assign a question or a whole subject, fixed or adaptive level, pause, unassign) |
+| `/admin` | admin | Register users (guardian consent required for students), change role/teacher/PIN, delete, school settings (name, allow Guest play) |
+| Player panel → class list | students | Pick your own name from the class list (alternative to Bluetooth) |
+
+**API (all under `/api`):** `auth/login|logout|me`, `users`, `teacher/students`,
+`teacher/students/{id}/preferences`, `content`, `assignments`, `settings`, `class`, `staff`,
+`context/{id}`. PINs are stored as salted PBKDF2 hashes; sign-in tokens live only in server memory, so
+staff sign in again after a server restart.
+
+### Context CRUD demonstration (14 steps)
+
+With the demo database: sign in as Demo Teacher → My questions: create a question (Shape Quest) →
+Assignments: assign it to Student A → assign Math Adventures at fixed Hard to Student B → Students:
+"Open student view →" for Student A → Let's Play: only Shape Quest, Mint theme, first question is the
+teacher's → Player panel: stop playing as A, choose Student B → only Math at Hard, Sun theme, no
+teacher question → edit the question in My questions → Student A sees the new version, Student B
+unchanged → Assignments: Unassign → restart backend and frontend → the changes are still there.
+Automated version: `backend/tests/test_context.py::test_full_crud_scenario`.
 
 ## Interaction model
 

@@ -23,8 +23,32 @@ export interface LearnerRecord {
   comfort: SavedComfort | null;
 }
 
+export type Theme = 'default' | 'mint' | 'sun' | 'sky' | 'rose';
+
+/**
+ * Individual context of the identified user, stored in SQLite by the backend (app/context.py) and
+ * set by their teacher: what the student interface shows (subjects, level, assigned questions,
+ * theme, comfort preferences). Loaded every time the learner changes.
+ */
+export interface StudentContext {
+  userId: string;
+  name: string;
+  role: 'student' | 'teacher' | 'admin';
+  teacherName: string | null;
+  preferences: { theme: Theme; dwellMs: number; largeTargets: boolean; sounds: boolean };
+  /** Subjects this student may open (all four unless the teacher assigned specific ones). */
+  subjects: CategoryId[];
+  /** Level fixed by the teacher per subject (overrides the adaptive level while set). */
+  levels: Partial<Record<CategoryId, Level>>;
+  /** Teacher-written questions assigned to this student; played first in their subject. */
+  questions: (Question & { subject: CategoryId })[];
+  assignedByTeacher: boolean;
+}
+
 export interface ProgressApi {
   load(userId: string): Promise<{ progress: Partial<LearnerProgress>; comfort: SavedComfort | null } | null>;
+  /** Optional: individual context (null = unknown user on this server). */
+  loadContext?(userId: string): Promise<StudentContext | null>;
   savePlayer(learner: Learner, record: LearnerRecord): Promise<void>;
   saveRound(learner: Learner, round: RoundUpload): Promise<void>;
 }
@@ -47,12 +71,15 @@ export interface LearningSnapshot {
   learner: Learner;
   progress: LearnerProgress;
   comfort: SavedComfort | null;
+  /** Individual context from the server (null: guest, offline with no cached copy, or unknown on the server). */
+  context: StudentContext | null;
   /** Where the progress came from: SQLite backend, this browser, or guest (this tab only). */
   source: 'server' | 'local' | 'guest';
 }
 
 export const GUEST: Learner = { userId: GUEST_ID, name: 'Guest', avatar: '🙂', guest: true };
 const key = (userId: string) => `movemind.learning.${userId}`;
+const contextKey = (userId: string) => `movemind.context.${userId}`;
 
 function parseRecord(raw: unknown): LearnerRecord {
   const base = newLearnerProgress();
@@ -82,7 +109,7 @@ export class LearningController {
     private kv: KeyValue,
     private api: ProgressApi | null,
   ) {
-    this.store = createStore<LearningSnapshot>({ learner: GUEST, ...this.readLocal(GUEST), source: 'guest' });
+    this.store = createStore<LearningSnapshot>({ learner: GUEST, ...this.readLocal(GUEST), context: null, source: 'guest' });
   }
 
   private readLocal(l: Learner): LearnerRecord {
@@ -98,8 +125,11 @@ export class LearningController {
     const l = learner ?? GUEST;
     const token = ++this.loadToken;
     const local = this.readLocal(l);
-    this.store.set({ learner: l, ...local, source: l.guest ? 'guest' : 'local' });
+    const cachedContext = l.guest ? null : ((this.kv.read('local', contextKey(l.userId)) as StudentContext | null) ?? null);
+    this.store.set({ learner: l, ...local, context: cachedContext, source: l.guest ? 'guest' : 'local' });
     if (l.guest || !this.api) return;
+    await this.refreshContext(token);
+    if (token !== this.loadToken) return;
     try {
       const remote = await this.api.load(l.userId);
       if (token !== this.loadToken) return;
@@ -115,10 +145,41 @@ export class LearningController {
     }
   }
 
-  /** The five questions for a new round, chosen by the player's level in that subject. */
-  startRound(categoryId: CategoryId, count: number, random?: () => number): { level: Level; questions: Question[] } {
-    const p = this.store.get().progress[categoryId];
-    return { level: p.level, questions: pickForLevel(categoryId, p.level, p.recent, count, random) };
+  /** Reloads the learner's context from the server (teacher changes appear without a restart). */
+  async refreshContext(token = this.loadToken) {
+    const l = this.store.get().learner;
+    if (l.guest || !this.api?.loadContext) return;
+    try {
+      const context = await this.api.loadContext(l.userId);
+      if (token !== this.loadToken) return;
+      this.kv.write('local', contextKey(l.userId), context);
+      this.store.set({ context });
+    } catch {
+      /* backend offline: keep the cached context */
+    }
+  }
+
+  /** Level used for a subject: the teacher's fixed level if set, otherwise the adaptive level. */
+  levelFor(categoryId: CategoryId): { level: Level; byTeacher: boolean } {
+    const s = this.store.get();
+    const fixed = s.context?.levels[categoryId];
+    return fixed ? { level: fixed, byTeacher: true } : { level: s.progress[categoryId].level, byTeacher: false };
+  }
+
+  /**
+   * The questions for a new round. Questions the teacher assigned to this student in this subject
+   * come first; the rest are chosen by the player's level (or the teacher's fixed level).
+   */
+  startRound(categoryId: CategoryId, count: number, random?: () => number): { level: Level; questions: Question[]; assigned: number } {
+    const s = this.store.get();
+    const p = s.progress[categoryId];
+    const { level } = this.levelFor(categoryId);
+    const assigned: Question[] = (s.context?.questions ?? [])
+      .filter((q) => q.subject === categoryId)
+      .slice(0, count)
+      .map(({ subject: _subject, ...q }) => q);
+    const rest = pickForLevel(categoryId, level, p.recent, count - assigned.length, random);
+    return { level, questions: [...assigned, ...rest], assigned: assigned.length };
   }
 
   finishRound(categoryId: CategoryId, round: { level: Level; correct: number; total: number; questionIds: string[] }): { change: LevelChange; reason: string; nextLevel: Level } {

@@ -65,8 +65,8 @@ export const PROBLEM_TEXT: Record<BtProblem, string> = {
   cancelled: 'No device was chosen.',
   denied: 'Bluetooth permission was refused. Allow it in the site settings (lock icon) and try again.',
   'connect-failed': 'Could not connect. Make sure the device is switched on and close by.',
-  'no-backend': 'Computer Bluetooth needs the MoveMind server running on this computer (backend on port 8000).',
-  'no-bleak': 'The MoveMind server is missing the Bleak library: run pip install bleak in the backend folder.',
+  'no-backend': 'Computer Bluetooth needs the MoveMinds server running on this computer (backend on port 8000).',
+  'no-bleak': 'The MoveMinds server is missing the Bleak library: run pip install bleak in the backend folder.',
   busy: 'A Bluetooth scan is already running. Wait a few seconds and try again.',
   unknown: 'Something went wrong with Bluetooth.',
 };

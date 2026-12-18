@@ -4,21 +4,21 @@ Statuses: **Complete and verified** · **Implemented, needs manual verification*
 "Verified" means a test was actually run; the evidence column says which kind (automated, simulated hand in browser, real webcam, real hardware).
 Owners are left unassigned until the team lead decides.
 
-Last updated: 2026-12-18 (baseline, before Phase 2 corrections).
+Last updated: 2026-12-18 (Milestones 1 and 2).
 
 ## Assessment requirements
 
 | # | Requirement | Course lab / lecture | Status | Evidence / notes | Branch | Depends on | Owner |
 |---|---|---|---|---|---|---|---|
-| P2 | Scenario | Lec3, PACT-Rev | Incorrect (single child scenario, no teacher) | Phase 1 `User_Scenario.png` | `docs/phase2-corrections` | — | — |
-| P2 | PACT | Lec3, PACT-Rev.pptx | Incorrect (no Lec3 sub-categories, no teacher) | Phase 1 `PACT.png` | `docs/phase2-corrections` | — | — |
-| P2 | Survey & critical analysis | Lab roadmap W3 (survey lab file not found) | Incorrect (children only, no responses) | Phase 1 survey docx | `docs/phase2-corrections` | Real responses | — |
+| P2 | Scenario | Lec3, PACT-Rev | Implemented, needs team review | `docs/phase2/Scenarios.md` (C1–C3, S1–S8 in 8 stages) | `docs/phase2-corrections` | — | — |
+| P2 | PACT | Lec3, PACT-Rev.pptx | Implemented, needs team review | `docs/phase2/PACT.md` (student, teacher, admin; PACT→design table) | `docs/phase2-corrections` | — | — |
+| P2 | Survey & critical analysis | Lab roadmap W3 (survey lab file not found) | Partially implemented (blocked on real responses) | `docs/phase2/Questionnaires.md` (children, teachers, parents); `Critical_Analysis.md` structure, findings PENDING | `docs/phase2-corrections` | Real responses | — |
 | P2 | Figma interface implemented | Lab 2 | Complete and verified (simulated hand) | 7 pages, all dwell-controlled | — | — | — |
 | P2 | MediaPipe skeleton + DollarPy | `Lab DollarPy MediaPipe.ipynb` | Partially implemented | Recognition works (real recordings: 32/68 right waves); no app action since wave controls were removed | `feature/mediapipe-dollarpy` | — | — |
 | P2 | Bluetooth UserID | W3 lab (file not found) | Complete and verified (Computer Bluetooth with real nearby devices) | Bleak scan → UserID → progress | — | — | — |
 | P2 | Socket programming | `serverPython/clientPython.ipynb`, lab3 chat | Complete and verified (automated) | FastAPI WebSocket `/ws/gestures` | — | — | — |
-| 1 | CRUD content based on context | — | Missing | Questions are a static JSON file | `feature/context-crud`, `feature/teacher-admin` | — | — |
-| 2 | Context-awareness services from scenario | Lec2/Lec6 | Partially implemented | Per-player level + comfort only | `feature/context-crud` | 1 | — |
+| 1 | CRUD content based on context | — | Complete and verified (automated + browser) | Teacher questions/assignments CRUD; 14-step demo run in the browser on 2026-12-18; `test_context.py` | `feature/context-crud`, `feature/teacher-admin` | — | — |
+| 2 | Context-awareness services from scenario | Lec2/Lec6 | Implemented (individual context); camera-based services in later milestones | Subjects, fixed level, teacher questions, theme, comfort per student | `feature/context-crud` | 1 | — |
 | 3 | Multiple AR objects on a physical surface | `No Device Attached.docx` (Unity + Vuforia image target), `HCI (1).unitypackage`, Lab 9 Unity | Missing | Course technique is a separate Unity app | `feature/ar` | Unity 2021.3, Vuforia licence | — |
 | 4 | YOLO detection + tracking | `YOLOV11.ipynb`, `yolo.ipynb`, `task4_Fruit_Detection.ipynb` | Missing | — | `feature/yolo-dollarpy` | `ultralytics` | — |
 | 5 | DollarPy action recognition, objects + skeletons | `Lab DollarPy MediaPipe.ipynb` | Partially implemented (skeleton only, no action) | DollarPy + direction validation from ordered points | `feature/yolo-dollarpy`, `feature/mediapipe-dollarpy` | 4 | — |
@@ -29,7 +29,17 @@ Last updated: 2026-12-18 (baseline, before Phase 2 corrections).
 | 10 | Results + ANOVA | **No ANOVA material found** | Missing | — | `feature/evaluation` | 9 | — |
 | 11 | Heuristic evaluation of the real app | `Lec11-Heuristics-Evaluation.pdf` (Nielsen 10, severity 0–4, 3–5 evaluators) | Missing | — | `feature/evaluation` | Finished app | — |
 
-## Testing status (baseline)
+## Testing status
+
+| Check | Result |
+|---|---|
+| Backend `python -m pytest` | 73 passed (2026-12-18, after Milestone 2) |
+| Frontend `npm test` | 64 passed (2026-12-18, after Milestone 2) |
+| Frontend `npm run build` | Succeeds (2026-12-18, after Milestone 2) |
+| 14-step context CRUD demo | Done in the browser (developer mouse mode, demo database, restart included), 2026-12-18 |
+| Real webcam gameplay with context | Not tested yet (camera blocked in the test browser) |
+
+### Baseline (before Phase 2)
 
 | Check | Result |
 |---|---|

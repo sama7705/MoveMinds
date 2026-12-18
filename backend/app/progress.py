@@ -193,6 +193,11 @@ def get_player(user_id: UserId) -> dict:
 
 @router.put("/{user_id}")
 def put_player(user_id: UserId, body: PlayerIn) -> dict:
+    from .context import role_of  # local import: context.py builds on this module
+
+    with Session(engine()) as s:
+        if s.get(Player, user_id) and role_of(s, user_id) != "student":
+            raise HTTPException(403, "Teacher and admin accounts are managed by the admin")
     with Session(engine()) as s, s.begin():
         p = _upsert_player(s, user_id, body.name, body.avatar, body.comfort)
         for category, prog in body.progress.items():

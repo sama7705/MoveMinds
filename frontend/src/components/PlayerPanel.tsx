@@ -4,6 +4,9 @@ import { useBluetooth, useBluetoothState } from '../bluetooth/BluetoothContext';
 import { deviceLabel } from '../bluetooth/computerBluetooth';
 import { DEMO_DEVICES } from '../bluetooth/demoBluetooth';
 import { AVATARS, playerForDevice } from '../bluetooth/players';
+import { classSelection, selectClassStudent, type ClassStudent } from '../learning/classSelection';
+import { useClassList } from '../learning/useClassList';
+import { useStoreSelector } from '../gesture/store';
 import { PROBLEM_TEXT } from '../bluetooth/webBluetooth';
 import { useGesture } from '../gesture/GestureContext';
 import { cn } from '../lib/cn';
@@ -50,6 +53,8 @@ const STATUS_TEXT = {
 export function PlayerPanel() {
   const bt = useBluetooth();
   const s = useBluetoothState((x) => x);
+  const classStudent = useStoreSelector(classSelection, (x) => x.student);
+  const classList = useClassList(s.panelOpen);
   const { engine } = useGesture();
 
   useEffect(() => {
@@ -86,10 +91,16 @@ export function PlayerPanel() {
         <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
           <section className="flex items-center gap-5 rounded-3xl bg-lavender px-6 py-4" data-testid="bt-status">
             <span className="text-[3rem]" aria-hidden>
-              {s.player?.avatar ?? '❔'}
+              {classStudent?.avatar ?? s.player?.avatar ?? '❔'}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[1.5rem] font-bold text-ink">{s.player ? `${s.player.name} · ${s.player.userId}` : 'No player yet'}</p>
+              <p className="text-[1.5rem] font-bold text-ink">
+                {classStudent
+                  ? `${classStudent.name} · ${classStudent.userId} (class list)`
+                  : s.player
+                    ? `${s.player.name} · ${s.player.userId}`
+                    : 'No player yet'}
+              </p>
               <p className="text-[1rem] text-muted">
                 {computer && connected ? 'Seen nearby (identified)' : STATUS_TEXT[s.status]}
                 {s.device && ` · ${s.device.name}${s.device.demo ? ' (demo)' : ''}`}
@@ -100,6 +111,19 @@ export function PlayerPanel() {
             {(s.status === 'disconnected' || s.status === 'reconnecting') && <Choice label="↻ Reconnect" onSelect={() => void bt.reconnect()} />}
             {connected && <Choice label="Disconnect" onSelect={() => bt.disconnect()} />}
           </section>
+
+          {(classList.length > 0 || classStudent) && (
+            <Section
+              title={classStudent ? `Playing as ${classStudent.avatar} ${classStudent.name} (class list)` : 'Who are you? (class list)'}
+              hint="Students registered by the school. Hold your own name. Your teacher's activities and your colours load for you."
+            >
+              {classStudent ? (
+                <Choice label="Stop playing as this student" onSelect={() => selectClassStudent(null)} />
+              ) : (
+                classList.map((c) => <Choice key={c.userId} label={`${c.avatar} ${c.name}`} onSelect={() => selectClassStudent(c)} />)
+              )}
+            </Section>
+          )}
 
           {s.error && (
             <p role="alert" className="rounded-2xl bg-coral px-5 py-3 text-[1.05rem] text-ink" data-testid="bt-error">
@@ -116,6 +140,11 @@ export function PlayerPanel() {
                 <Choice label="Unlink device" onSelect={() => bt.unlink()} />
               ) : (
                 <>
+                  {classList
+                    .filter((c: ClassStudent) => !s.players.players.some((p) => p.userId === c.userId))
+                    .map((c: ClassStudent) => (
+                      <Choice key={c.userId} label={`${c.avatar} ${c.name} (class)`} onSelect={() => bt.linkClassStudent(c)} />
+                    ))}
                   {s.players.players.map((p) => (
                     <Choice key={p.userId} label={`${p.avatar} ${p.name}`} onSelect={() => bt.link(p.userId)} />
                   ))}

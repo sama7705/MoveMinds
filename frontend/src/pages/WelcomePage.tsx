@@ -18,7 +18,7 @@ export function WelcomePage() {
           <span className="inline-block rounded-full bg-sun px-5 py-2.5 text-[1.1rem] font-medium text-ink">
             For explorers aged 6–10 ⭐
           </span>
-          <h1 className="mt-10 text-[5.25rem] font-bold leading-none tracking-tight text-brand">MoveMind</h1>
+          <h1 className="mt-10 text-[5.25rem] font-bold leading-none tracking-tight text-brand">MoveMinds</h1>
           <p className="mt-8 text-[2.25rem] font-bold leading-tight text-ink">Move your body. Train your mind!</p>
           <p className="mt-6 max-w-[40rem] text-[1.4rem] leading-relaxed text-muted">
             A fun learning adventure where your movements help you answer questions and earn stars.
@@ -51,6 +51,15 @@ export function WelcomePage() {
             className="mt-6 rounded-lg px-1 py-2 text-[1.1rem] font-medium text-brand hover:underline"
           >
             For teachers &amp; evaluators: HCI Design Rationale →
+          </DwellButton>
+          {/* Adults only: opens the PIN sign-in for the teacher / admin interface. */}
+          <DwellButton
+            onSelect={() => navigate('/teacher')}
+            adultClick
+            className="ml-2 mt-2 rounded-lg px-1 py-2 text-[1.1rem] font-medium text-brand hover:underline"
+            data-testid="teacher-link"
+          >
+            Teacher / admin sign-in →
           </DwellButton>
         </section>
 

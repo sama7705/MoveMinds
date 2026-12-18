@@ -260,6 +260,19 @@ export class BluetoothController {
     this.link(player.userId);
   }
 
+  /** Links the connected device to a student registered on the server (class list). */
+  linkClassStudent(student: { userId: string; name: string; avatar: string }) {
+    let players = this.store.get().players;
+    if (!players.players.some((p) => p.userId === student.userId)) {
+      players = {
+        ...players,
+        players: [...players.players, { ...student, createdAt: new Date().toISOString(), lastSeen: null, sessions: 0 }],
+      };
+      this.persist(players);
+    }
+    this.link(student.userId);
+  }
+
   link(userId: string) {
     const device = this.store.get().device;
     if (!device || this.store.get().status !== 'connected') return;

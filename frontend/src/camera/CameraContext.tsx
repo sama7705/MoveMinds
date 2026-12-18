@@ -30,13 +30,13 @@ const RETRY_MS = 3000;
 
 const MESSAGES: Partial<Record<CameraStatus, string>> = {
   denied:
-    'Camera access is blocked. Click the camera icon in the browser address bar, choose “Allow”. MoveMind continues by itself as soon as the camera is allowed.',
-  'not-found': 'No camera was found. Plug in a webcam (or turn on the built-in one), MoveMind finds it by itself.',
-  'in-use': 'The camera is being used by another app (like a video call). Close that app; MoveMind starts again by itself.',
-  insecure: 'The camera only works on a secure page. Open MoveMind from http://localhost or an https:// address.',
+    'Camera access is blocked. Click the camera icon in the browser address bar, choose “Allow”. MoveMinds continues by itself as soon as the camera is allowed.',
+  'not-found': 'No camera was found. Plug in a webcam (or turn on the built-in one), MoveMinds finds it by itself.',
+  'in-use': 'The camera is being used by another app (like a video call). Close that app; MoveMinds starts again by itself.',
+  insecure: 'The camera only works on a secure page. Open MoveMinds from http://localhost or an https:// address.',
   unsupported: 'This browser cannot use the camera. Please use the latest Chrome, Edge or Firefox.',
-  disconnected: 'The camera stopped. Check that it is still plugged in; MoveMind reconnects by itself.',
-  error: 'Something went wrong starting the camera. MoveMind keeps trying by itself.',
+  disconnected: 'The camera stopped. Check that it is still plugged in; MoveMinds reconnects by itself.',
+  error: 'Something went wrong starting the camera. MoveMinds keeps trying by itself.',
 };
 
 function classify(err: unknown): CameraStatus {

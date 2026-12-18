@@ -79,7 +79,7 @@ export function CameraSetupPage() {
       <AppHeader showHome />
       <main className="px-6 lg:px-[4.25rem] pb-10 pt-8">
         <h1 className="text-[3.25rem] font-bold leading-tight text-ink">Let's Get Ready!</h1>
-        <p className="mt-2 text-[1.4rem] text-muted">Allow camera access so MoveMind can see your movements.</p>
+        <p className="mt-2 text-[1.4rem] text-muted">Allow camera access so MoveMinds can see your movements.</p>
 
         <div className="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-[1fr_27rem]">
           {/* Large calibration preview */}

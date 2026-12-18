@@ -12,6 +12,8 @@ import { GameplayPage } from './pages/GameplayPage';
 import { RationalePage } from './pages/RationalePage';
 import { ResultsPage } from './pages/ResultsPage';
 import { WelcomePage } from './pages/WelcomePage';
+import { AdminPage } from './pages/AdminPage';
+import { TeacherPage } from './pages/TeacherPage';
 import { LearningProvider } from './learning/LearningContext';
 import { RealtimeProvider } from './realtime/RealtimeContext';
 import { ComfortProvider } from './settings/ComfortContext';
@@ -36,6 +38,9 @@ export default function App() {
             <ResultsProvider>
               <BrowserRouter>
                 <Routes>
+                  {/* Teacher and admin interfaces: mouse + keyboard, PIN sign-in, no gesture layer. */}
+                  <Route path="teacher" element={<TeacherPage />} />
+                  <Route path="admin" element={<AdminPage />} />
                   <Route element={<AppLayout />}>
                     <Route index element={<WelcomePage />} />
                     <Route path="setup" element={<CameraSetupPage />} />

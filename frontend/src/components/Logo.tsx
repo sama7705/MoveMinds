@@ -11,7 +11,7 @@ export function Logo() {
         </svg>
       </span>
       <span className="text-[1.95rem] font-bold tracking-tight text-ink">
-        Move <span className="text-brand">Mind</span>
+        Move <span className="text-brand">Minds</span>
       </span>
     </div>
   );

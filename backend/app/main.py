@@ -16,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from .ble import router as ble_router
+from .context import router as context_router
 from .progress import router as progress_router
 from .realtime import ALLOWED_ORIGINS, router as realtime_router
 
@@ -25,7 +26,7 @@ QUESTIONS: dict[str, list[dict]] = json.loads(QUESTIONS_PATH.read_text(encoding=
 
 CategoryId = Literal["math", "words", "science", "shapes"]
 
-app = FastAPI(title="MoveMind API", version="0.1.0")
+app = FastAPI(title="MoveMinds API", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
@@ -35,6 +36,7 @@ app.add_middleware(
 app.include_router(realtime_router)
 app.include_router(progress_router)
 app.include_router(ble_router)
+app.include_router(context_router)
 
 
 class AnswerRecord(BaseModel):

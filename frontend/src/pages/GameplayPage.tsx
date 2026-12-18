@@ -32,7 +32,11 @@ function Game({ category }: { category: Category }) {
   const { recordResult } = useResults();
   const learning = useLearning();
   // Context-aware round: five questions at this player's level for this subject, fixed at the start.
-  const [round] = useState(() => ({ ...learning.startRound(category.id, SESSION_LENGTH), learner: learning.store.get().learner }));
+  const [round] = useState(() => ({
+    ...learning.startRound(category.id, SESSION_LENGTH),
+    learner: learning.store.get().learner,
+    teacherName: learning.store.get().context?.teacherName ?? null,
+  }));
   const game = useGameSession(category.id, SESSION_LENGTH, round.questions);
   const [paused, setPaused] = useState(false);
   const realtime = useRealtime();
@@ -116,12 +120,17 @@ function Game({ category }: { category: Category }) {
         <section className="mt-8 flex min-h-[10.5rem] flex-col items-center justify-center rounded-[2rem] bg-white px-10 py-6 text-center [@media(max-height:820px)]:mt-5 [@media(max-height:820px)]:min-h-[7.5rem] [@media(max-height:820px)]:py-4">
           <h2 className="text-[3.4rem] font-bold leading-tight text-ink [@media(max-height:820px)]:text-[2.6rem]" aria-live="polite">{q.prompt}</h2>
           {q.visual && <p className="mt-2 text-[3rem] leading-none [@media(max-height:820px)]:text-[2.4rem]" aria-hidden>{q.visual}</p>}
+          {q.id.startsWith('t') && (
+            <p className="mt-3 rounded-full bg-lavender px-4 py-1 text-[1.05rem] font-semibold text-ink" data-testid="teacher-question">
+              📝 From your teacher{round.teacherName ? `, ${round.teacherName}` : ''}
+            </p>
+          )}
         </section>
 
         <Feedback answer={game.lastAnswer} />
 
         {/* Answers */}
-        <div className="grid grid-cols-3 gap-6 lg:gap-16 lg:px-6">
+        <div className={cn('grid gap-6 lg:px-6', q.choices.length === 3 ? 'grid-cols-3 lg:gap-16' : 'grid-cols-2 lg:gap-10')}>
           {q.choices.map((choice) => {
             const chosen = game.selected === choice;
             const correct = choice === q.answer;
@@ -133,7 +142,8 @@ function Game({ category }: { category: Category }) {
                 disabled={!answering}
                 aria-label={`Answer ${choice}`}
                 className={cn(
-                  'flex h-[11.5rem] items-center justify-center rounded-[2rem] text-[3.75rem] font-bold text-ink [@media(max-height:820px)]:h-[9.5rem]',
+                  'flex h-[11.5rem] items-center justify-center break-words rounded-[2rem] px-4 font-bold text-ink [@media(max-height:820px)]:h-[9.5rem]',
+                  q.choices.some((c) => c.length > 7) ? 'text-[2.4rem] leading-tight' : 'text-[3.75rem]',
                   !reveal && 'bg-white',
                   reveal && correct && 'bg-success ring-4 ring-success',
                   reveal && chosen && !correct && 'bg-coral',

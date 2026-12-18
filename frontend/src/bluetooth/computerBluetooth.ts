@@ -1,4 +1,4 @@
-// COMPUTER BLUETOOTH: the MoveMind server scans with Bleak (backend/app/ble.py), so no browser
+// COMPUTER BLUETOOTH: the MoveMinds server scans with Bleak (backend/app/ble.py), so no browser
 // chooser and no physical click are needed. Identification is by presence: a linked device is
 // recognised when its address is seen advertising. Nothing is paired here; devices that need OS
 // pairing must be paired in the computer's Bluetooth settings beforehand.
@@ -17,7 +17,7 @@ async function post<T>(fetchFn: Fetch, url: string, body: unknown): Promise<T> {
   try {
     res = await fetchFn(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   } catch {
-    throw Object.assign(new Error('MoveMind server is not reachable'), { name: 'NoBackendError' });
+    throw Object.assign(new Error('MoveMinds server is not reachable'), { name: 'NoBackendError' });
   }
   if (res.ok) return (await res.json()) as T;
   const detail = await res.json().then((b: { detail?: unknown }) => String(b.detail ?? ''), () => '');
@@ -80,7 +80,7 @@ export class ComputerBluetoothAdapter implements BleAdapter {
   }
 
   async scan(seconds = 5): Promise<ScannedDevice[]> {
-    if (!this.baseUrl) throw Object.assign(new Error('No MoveMind server configured'), { name: 'NoBackendError' });
+    if (!this.baseUrl) throw Object.assign(new Error('No MoveMinds server configured'), { name: 'NoBackendError' });
     return (await post<{ devices: ScannedDevice[] }>(this.fetchFn, `${this.baseUrl}/api/ble/scan`, { seconds })).devices;
   }
 

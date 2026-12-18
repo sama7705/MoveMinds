@@ -32,6 +32,33 @@ html {
   color: var(--color-ink);
 }
 
+/* Individual interface themes (student context, set by the teacher). They recolour the page
+   background, the main action colour and the soft tiles; text colours stay the same. */
+html[data-theme="mint"] {
+  --color-canvas: #eefaf4;
+  --color-brand: #13805c;
+  --color-brand-dark: #0d6348;
+  --color-lavender: #d6f3e6;
+}
+html[data-theme="sun"] {
+  --color-canvas: #fff9ea;
+  --color-brand: #a35a00;
+  --color-brand-dark: #7d4500;
+  --color-lavender: #ffefc4;
+}
+html[data-theme="sky"] {
+  --color-canvas: #eef7ff;
+  --color-brand: #1769a6;
+  --color-brand-dark: #10507f;
+  --color-lavender: #d7ecfb;
+}
+html[data-theme="rose"] {
+  --color-canvas: #fff3f5;
+  --color-brand: #b8355f;
+  --color-brand-dark: #8e2649;
+  --color-lavender: #fbe0e7;
+}
+
 /* Comfort setting: larger targets scales every rem-based size. */
 html[data-large-targets="true"] {
   font-size: 112.5%;
@@ -65,3 +92,9 @@ body {
   100% { transform: scale(1); }
 }
 .animate-pop { animation: pop 0.45s ease-out both; }
+
+/* Teacher/admin pages use the normal mouse cursor even when developer mouse mode is on. */
+html[data-dev-pointer="true"] .staff-area,
+html[data-dev-pointer="true"] .staff-area * {
+  cursor: auto !important;
+}

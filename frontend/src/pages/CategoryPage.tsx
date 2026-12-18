@@ -4,12 +4,19 @@ import { DwellButton } from '../components/DwellButton';
 import { DwellProgress } from '../components/DwellProgress';
 import { CATEGORIES } from '../data/content';
 import { LevelBadge } from '../components/LevelBadge';
-import { useLearningState } from '../learning/LearningContext';
+import { useLearning, useLearningState } from '../learning/LearningContext';
+import { useSettings } from '../learning/useSettings';
 
 export function CategoryPage() {
   const navigate = useNavigate();
   const learner = useLearningState((s) => s.learner);
   const levels = useLearningState((s) => s.progress);
+  const context = useLearningState((s) => s.context);
+  const learning = useLearning();
+  const settings = useSettings();
+  // Individual context: only the subjects this student may open (all four unless the teacher assigned some).
+  const subjects = CATEGORIES.filter((c) => !context || context.subjects.includes(c.id));
+  const guestBlocked = learner.guest && settings?.allowGuest === false;
 
   return (
     <>
@@ -22,9 +29,21 @@ export function CategoryPage() {
             ? '🙂 Playing as Guest (no device): levels are kept only until this tab is closed.'
             : `${learner.avatar} Playing as ${learner.name} (${learner.userId}): your levels are saved for next time.`}
         </p>
+        {context?.assignedByTeacher && (
+          <p className="mt-3 inline-block rounded-full bg-sun-soft px-5 py-2 text-[1.15rem] font-semibold text-ink" data-testid="assigned-banner">
+            📝 Your teacher{context.teacherName ? `, ${context.teacherName},` : ''} chose these activities for you.
+          </p>
+        )}
+        {guestBlocked && (
+          <p role="alert" className="mt-6 rounded-3xl bg-sun px-8 py-6 text-[1.5rem] font-semibold text-ink" data-testid="guest-blocked">
+            👋 Ask your teacher to choose your name first (hold the 👤 Player button at the top).
+          </p>
+        )}
 
         <div className="mt-10 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-2">
-          {CATEGORIES.map((c) => (
+          {!guestBlocked && subjects.map((c) => {
+            const { level, byTeacher } = learning.levelFor(c.id);
+            return (
             <DwellButton
               key={c.id}
               onSelect={() => navigate(`/play/${c.id}`)}
@@ -38,7 +57,8 @@ export function CategoryPage() {
                   </span>
                   <span className="flex flex-col items-start gap-3">
                     <span className="flex flex-wrap items-center gap-3 text-[2rem] font-bold text-ink">
-                      {c.title} <LevelBadge level={levels[c.id].level} />
+                      {c.title} <LevelBadge level={level} />
+                      {byTeacher && <span className="rounded-full bg-sun-soft px-3 py-1 text-[0.95rem] font-semibold">set by teacher</span>}
                     </span>
                     <span className="text-[1.3rem] text-muted">{c.description}</span>
                     {levels[c.id].rounds > 0 && <span className="text-[1.05rem] text-muted">{levels[c.id].reason}</span>}
@@ -49,7 +69,8 @@ export function CategoryPage() {
                 </>
               )}
             </DwellButton>
-          ))}
+            );
+          })}
         </div>
 
         <p className="mt-16 text-[1.25rem] text-muted">Purple ring = selection progress • Green status = tracking active</p>

@@ -1,6 +1,6 @@
 import { API_URL } from '../config';
 import type { SessionResult } from '../game/session';
-import type { ProgressApi, SavedComfort } from '../learning/LearningController';
+import type { ProgressApi, SavedComfort, StudentContext } from '../learning/LearningController';
 import type { LearnerProgress } from '../learning/rules';
 
 /**
@@ -29,6 +29,12 @@ export const progressApi: ProgressApi | null = API_URL
         if (!res.ok) throw new Error(`progress load failed: ${res.status}`);
         const body = (await res.json()) as { progress: Partial<LearnerProgress>; comfort: SavedComfort | null };
         return { progress: body.progress, comfort: body.comfort };
+      },
+      async loadContext(userId) {
+        const res = await fetch(`${API_URL}/api/context/${encodeURIComponent(userId)}`);
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error(`context load failed: ${res.status}`);
+        return (await res.json()) as StudentContext;
       },
       async savePlayer(learner, record) {
         await fetch(`${API_URL}/api/players/${encodeURIComponent(learner.userId)}`, {
