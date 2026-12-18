@@ -4,7 +4,7 @@ import { useActivePlayer } from '../bluetooth/BluetoothContext';
 import { useStoreSelector } from '../gesture/store';
 import { readRaw, writeJSON } from '../lib/storage';
 import { useComfort } from '../settings/ComfortContext';
-import { classSelection } from './classSelection';
+import { classSelection, selectClassStudent } from './classSelection';
 import { LearningController, type LearningSnapshot } from './LearningController';
 
 const LearningContext = createContext<LearningController | null>(null);
@@ -25,10 +25,13 @@ export function LearningProvider({ children }: { children: ReactNode }) {
   const { settings, update } = useComfort();
 
   // Player identified by their device (or gone) → switch whose progress and settings are used.
-  const playerKey = player ? JSON.stringify([player.userId, player.name, player.avatar]) : '';
+  const playerKey = player ? JSON.stringify([player.userId, player.name, player.avatar, Boolean(classStudent)]) : '';
   useEffect(() => {
-    const [userId, name, avatar] = playerKey ? (JSON.parse(playerKey) as string[]) : [];
-    void controller.setLearner(userId ? { userId, name, avatar, guest: false } : null);
+    const [userId, name, avatar, fromClass] = playerKey ? (JSON.parse(playerKey) as [string, string, string, boolean]) : ([] as never[]);
+    void controller.setLearner(userId ? { userId, name, avatar, guest: false } : null, { registeredOnly: fromClass }).then((r) => {
+      // A class-list student the server no longer knows (deleted, or another database): forget the pick.
+      if (r === 'unknown' && classSelection.get().student?.userId === userId) selectClassStudent(null);
+    });
   }, [controller, playerKey]);
 
   // Restore the player's own comfort settings when their profile (or its server copy) loads.

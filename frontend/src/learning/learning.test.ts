@@ -255,4 +255,14 @@ describe('individual student context (teacher assignments)', () => {
     await c.refreshContext();
     expect(c.startRound('shapes', 5).questions[0].prompt).toBe('Which shape has 4 equal sides?');
   });
+
+  it('never recreates a class-list student the server no longer knows', async () => {
+    const a = api({});
+    const c = new LearningController(memoryKV(), a);
+    expect(await c.setLearner(A, { registeredOnly: true })).toBe('unknown');
+    expect(a.savePlayer).not.toHaveBeenCalled();
+    // a Bluetooth player is still registered on first use, as before
+    expect(await c.setLearner(B)).toBe('ok');
+    expect(a.savePlayer).toHaveBeenCalledTimes(1);
+  });
 });

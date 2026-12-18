@@ -121,21 +121,27 @@ export class LearningController {
   }
 
   /** Switches the learning context to the identified player (null → guest) and loads their history. */
-  async setLearner(learner: Learner | null) {
+  /**
+   * Switches to a learner. `registeredOnly` is for students picked from the school's class list:
+   * if the server no longer knows them (deleted, or a different database) nothing is uploaded and
+   * 'unknown' is returned, so the caller can clear the selection instead of recreating the student.
+   */
+  async setLearner(learner: Learner | null, opts: { registeredOnly?: boolean } = {}): Promise<'ok' | 'unknown'> {
     const l = learner ?? GUEST;
     const token = ++this.loadToken;
     const local = this.readLocal(l);
     const cachedContext = l.guest ? null : ((this.kv.read('local', contextKey(l.userId)) as StudentContext | null) ?? null);
     this.store.set({ learner: l, ...local, context: cachedContext, source: l.guest ? 'guest' : 'local' });
-    if (l.guest || !this.api) return;
-    await this.refreshContext(token);
-    if (token !== this.loadToken) return;
+    if (l.guest || !this.api) return 'ok';
+    const context = await this.refreshContext(token);
+    if (token !== this.loadToken) return 'ok';
+    if (opts.registeredOnly && context === null) return 'unknown';
     try {
       const remote = await this.api.load(l.userId);
-      if (token !== this.loadToken) return;
+      if (token !== this.loadToken) return 'ok';
       if (!remote) {
         await this.api.savePlayer(l, local); // first time on this server: upload what this browser has
-        return;
+        return 'ok';
       }
       const record = { progress: mergeProgress(local.progress, remote.progress), comfort: remote.comfort ?? local.comfort };
       this.writeLocal(l, record);
@@ -143,19 +149,21 @@ export class LearningController {
     } catch {
       /* backend offline: keep the local copy */
     }
+    return 'ok';
   }
 
   /** Reloads the learner's context from the server (teacher changes appear without a restart). */
-  async refreshContext(token = this.loadToken) {
+  async refreshContext(token = this.loadToken): Promise<StudentContext | null | undefined> {
     const l = this.store.get().learner;
-    if (l.guest || !this.api?.loadContext) return;
+    if (l.guest || !this.api?.loadContext) return undefined;
     try {
       const context = await this.api.loadContext(l.userId);
-      if (token !== this.loadToken) return;
+      if (token !== this.loadToken) return undefined;
       this.kv.write('local', contextKey(l.userId), context);
       this.store.set({ context });
+      return context; // null = the server does not know this user
     } catch {
-      /* backend offline: keep the cached context */
+      return undefined; // backend offline: keep the cached context
     }
   }
 

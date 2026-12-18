@@ -2,7 +2,9 @@
 
 Statuses: **Complete and verified** · **Implemented, needs manual verification** · **Partially implemented** · **Incorrect** · **Missing** · **Blocked**.
 "Verified" means a test was actually run; the evidence column says which kind (automated, simulated hand in browser, real webcam, real hardware).
-Owners are left unassigned until the team lead decides.
+Owners are left unassigned until the team lead decides; the proposed split is in `docs/TASK_DISTRIBUTION.md`.
+
+Repository: https://github.com/sama7705/MoveMinds (private, verified 2026-12-18: GitHub reports `PRIVATE`, anonymous access returns 404). 12 branches pushed.
 
 Last updated: 2026-12-18 (Milestones 1 and 2).
 
@@ -34,9 +36,10 @@ Last updated: 2026-12-18 (Milestones 1 and 2).
 | Check | Result |
 |---|---|
 | Backend `python -m pytest` | 73 passed (2026-12-18, after Milestone 2) |
-| Frontend `npm test` | 64 passed (2026-12-18, after Milestone 2) |
+| Frontend `npm test` | 65 passed (2026-12-18, after Milestone 2 + class-list fix) |
 | Frontend `npm run build` | Succeeds (2026-12-18, after Milestone 2) |
 | 14-step context CRUD demo | Done in the browser (developer mouse mode, demo database, restart included), 2026-12-18 |
+| Clean clone from GitHub (new venv, `npm ci`) | 73 backend + 64 frontend tests passed, build succeeded, backend and frontend started and the app loaded (2026-12-18, Windows 11, Python 3.13, Node 22.17) |
 | Real webcam gameplay with context | Not tested yet (camera blocked in the test browser) |
 
 ### Baseline (before Phase 2)

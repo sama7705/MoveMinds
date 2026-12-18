@@ -6,12 +6,15 @@ The code and some identifiers still use the earlier spelling "MoveMind" (e.g. `m
 
 ## Quick start (clone and run)
 
+Repository (private): https://github.com/sama7705/MoveMinds. You must be invited as a
+collaborator to clone it (see `CONTRIBUTING.md`).
+
 Requirements: **Git**, **Node.js 20+** (tested 22.17), **Python 3.11+** (tested 3.13), **Chrome or
 Edge**, a **webcam**; optional Bluetooth adapter. Tested on Windows 11. The first start needs
 internet (npm/pip packages and the MediaPipe models).
 
 ```powershell
-git clone https://github.com/<owner>/MoveMinds.git
+git clone https://github.com/sama7705/MoveMinds.git
 cd MoveMinds
 
 # Terminal 1 - backend (http://localhost:8000)
@@ -62,7 +65,8 @@ The PINs are demo values only. Create a real admin with
 `python -m tools.init_db --admin "Name" --pin 1234` and choose your own PIN.
 Teachers and admins sign in at `http://localhost:5173/teacher` (link on the home screen).
 
-See `CONTRIBUTING.md` for the branch workflow and `PROJECT_STATUS.md` for requirement status.
+See `CONTRIBUTING.md` for the branch workflow, `PROJECT_STATUS.md` for requirement status and
+`docs/TASK_DISTRIBUTION.md` for who works on which branch and files.
 
 ## Overview
 
@@ -387,6 +391,10 @@ resumes on its own once a grown-up allows it in the browser.
 | `pip install bleak` fails | Bluetooth is optional; the API starts without it (Demo mode still works) |
 | Port already in use | `uvicorn app.main:app --port 8001` and set `VITE_API_URL=http://localhost:8001`, `VITE_WS_URL=ws://localhost:8001/ws/gestures` |
 | Database errors after pulling a schema change | Stop the backend, `python -m tools.init_db --reset` (deletes local progress) |
+| `.venv\Scripts\activate` is blocked ("running scripts is disabled") | Once per user: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or skip activation and use `.venv\Scripts\python -m uvicorn app.main:app --port 8000` |
+| `python` opens the Microsoft Store | Install Python from python.org and tick "Add python.exe to PATH", or use `py -3` instead of `python` |
+| `npm` is not recognised | Install Node.js 20+ (LTS) from nodejs.org, then open a new terminal |
+| Student app shows nobody / an old student after switching databases | Hold the Player pill → "Stop playing as this student"; a student the server no longer knows is cleared automatically |
 
 ## Structure
 

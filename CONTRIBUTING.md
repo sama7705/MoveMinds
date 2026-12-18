@@ -3,14 +3,25 @@
 ## 1. Clone and install
 
 ```powershell
-git clone https://github.com/<owner>/MoveMinds.git
+git clone https://github.com/sama7705/MoveMinds.git
 cd MoveMinds
 cd backend; python -m venv .venv; .venv\Scripts\activate; pip install -r requirements.txt; cd ..
 cd frontend; npm install; cd ..
 ```
 
 You need to be added as a collaborator first (the repository is private). Accept the e-mail
-invitation from GitHub, then clone.
+invitation from GitHub (or open https://github.com/sama7705/MoveMinds/invitations), then clone.
+The first `git clone` opens a browser window to sign in to GitHub (Git Credential Manager).
+
+**Inviting teammates (repository owner only):** GitHub → MoveMinds → Settings → Collaborators →
+Add people → their GitHub username → **Write** access. Or with the GitHub CLI:
+
+```powershell
+gh api -X PUT repos/sama7705/MoveMinds/collaborators/THEIR_USERNAME -f permission=push
+gh api repos/sama7705/MoveMinds/invitations --jq ".[].invitee.login"   # pending invitations
+```
+
+**Who works where:** `docs/TASK_DISTRIBUTION.md` (work packages, branches, file ownership).
 
 ## 2. Run
 

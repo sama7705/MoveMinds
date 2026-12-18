@@ -16,3 +16,5 @@
 | 2026-12-18 | Students pick themselves from the class list or Bluetooth; class list wins in that tab | Gives schools without wristbands a way in; Bluetooth kept |
 | 2026-12-18 | The lab "Boy/Girl" example contexts were not used; context = what the teacher assigns + preferences | No gender data is needed for learning; less personal data about children |
 | 2026-12-18 | Teacher and admin pages use the default theme and mouse cursor | Adults' desk task; the student theme stays the child's |
+| 2026-12-18 | Private GitHub repo `sama7705/MoveMinds`; work split into packages with file ownership | Team collaboration with few merge conflicts (`docs/TASK_DISTRIBUTION.md`) |
+| 2026-12-18 | A class-list student the server no longer knows is cleared, never recreated | Found in the clean-clone test: a stale tab recreated a deleted student |
