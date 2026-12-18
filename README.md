@@ -87,7 +87,7 @@ See `CONTRIBUTING.md` for the branch workflow, `PROJECT_STATUS.md` for requireme
 | Interaction techniques | Hand-hold, body moves (MediaPipe Pose + DollarPy), object moves (YOLO11n + tracker + DollarPy), one command dispatcher | `frontend/src/interaction/`, `backend/app/strokes.py`, `vision.py` |
 | Face identification + mood helper | DeepFace (SFace embeddings; expression model), local only | `backend/app/face.py`, `frontend/src/face/` |
 | Eye helper (gaze) | MediaPipe Face Landmarker iris points, 9-point calibration, 4 regions, heatmap | `frontend/src/gaze/`, `backend/tools/gaze_heatmap.py` |
-| AR Shape Quest | Unity 2021.3 + Vuforia image target (separate app) | `ar/` |
+| AR Shape Quest | Unity 2021.3 + Vuforia image target (separate app on a second laptop) | `ar/` |
 | Evaluation | Anonymous experiment logging, Excel workbooks, repeated-measures ANOVA | `backend/app/experiment.py`, `evaluation/` |
 
 **MediaPipe.** `@mediapipe/tasks-vision` runs in the browser on one shared camera stream. The WASM
@@ -446,7 +446,7 @@ frontend/src/face, gaze   face sign-in, mood helper, eye helper
 frontend/src/experiment   anonymous experiment logging (?participant=P01)
 backend/app     … strokes (shared DollarPy recognizer), vision (YOLO), face, experiment
 evaluation/     workbooks, ANOVA, log summariser, experiment protocol
-ar/             Unity + Vuforia AR app (scripts only; Unity project files are not committed)
+ar/             Unity + Vuforia AR project for the second laptop (start with ar/README.md)
 backend/tests   pytest suite
 backend/recordings  real webcam wrist trajectories (numbers only, no images) used for templates/validation;
                     private, not in Git (tools/real_eval.py needs your own recordings)

@@ -21,7 +21,8 @@ what you actually observed, and save the evidence named in each section.
 | Face identification (known/unknown) + registration | ✓ | ✓ (public sample photo as camera frame) | ✗ | §3 |
 | Facial expression adaptation (mood helper) | ✓ | ✓ (sample photo; unit tests) | ✗ | §4 |
 | Gaze: calibration, 4 regions, highlight, heatmap | ✓ | ✓ (injected gaze points; Face Landmarker loaded) | ✗ | §5 |
-| AR Shape Quest (Unity + Vuforia) | ✓ (C# compiles against stand-ins) | ✗ | ✗ (never built) | §6 |
+| AR Shape Quest (Unity + Vuforia, Laptop 2) | ✓ (written; .NET type check only) | ✗ (never compiled by Unity) | ✗ | §6 |
+| AR link for Laptop 2 (port 8010) | ✓ | ✓ (automated; answered on Laptop 1's own Wi-Fi address) | ✗ (no second laptop yet) | §6 |
 | Experiment logging (anonymous) | ✓ | ✓ (API + summariser tests) | ✗ | §7 |
 | Excel workbook + ANOVA | ✓ | ✓ (formulas and script checked with generated test values) | n/a (needs real data) | §8 |
 
@@ -161,24 +162,25 @@ and any wrong adaptations. Evidence: screenshots of 4.3–4.5 and 4.8.
 Result: for 5.3–5.4, which quarter glowed (correct / wrong / none), with notes on glasses and lighting.
 Do not describe gaze as interest or understanding. Evidence: screenshots of 5.3, 5.7, `heatmap.png`.
 
-## 6. Unity 2021.3 + Vuforia AR (physical marker, several virtual objects)
+## 6. AR on Laptop 2 (Unity 2021.3.5f1 + Vuforia 9.8.13, printed card)
 
-Follow `ar/README.md` → Set up (Unity 2021.3.5f1, Vuforia 10.12.3, import `HCI (1).unitypackage`,
-Basic licence key, AR Camera, Image Target **HCI / 8q9pe**, menu **MoveMinds → Add Shape Quest to
-selected Image Target**).
+Set up with `ar/README.md`. Laptop 1 is needed only for 6.7–6.10.
 
 | # | Do | Expected |
 |---|---|---|
-| 6.1 | Print target `8q9pe` 30 cm wide; lay it flat on a table | — |
-| 6.2 | Play in the editor with a webcam (or build to an Android phone) and point at the card | 3 shapes (cube, ball, cylinder…) **standing on the card** + floating question "Tap the …!" |
-| 6.3 | Move the camera around / tilt the card | Shapes stay anchored on the card |
-| 6.4 | Tap/click a wrong shape | It shakes and names itself ("That is the cube. Try again!") |
-| 6.5 | Tap the right shape | It jumps/spins, star count +1, next question |
-| 6.6 | Cover the card | "Card lost: point the camera at the stones card"; taps ignored; uncover → continues |
-| 6.7 | Optional: set `serverUrl` = `http://<PC IP>:8000`, `studentId` = `MM-STDA`; backend with `--host 0.0.0.0` | Greeting with the student's name; set Shape Quest level to Medium on the Teacher page → restart → 4 shapes |
-| 6.8 | Note any Unity compile errors (the scripts were only compiled against stand-ins) | Fix and record |
+| 6.1 | Print `MoveMinds_AR_card_A4.pdf` at 100%; measure the picture | 270 × 189 mm |
+| 6.2 | Laptop 2: scene `ShapeQuestAR` → Play → aim the webcam at the card | 3 shapes **standing on the card** + question "Tap the …!" |
+| 6.3 | Move the camera / tilt the card | Shapes stay on the card |
+| 6.4 | Click a wrong shape | It shakes and names itself ("That is the cube. Try again!") |
+| 6.5 | Click the right shape | It jumps and spins, star +1, next question |
+| 6.6 | Cover the card, click, uncover | "Point the camera at the stones card"; nothing counts; then continues |
+| 6.7 | Laptop 1: `start-laptop1.bat`. Laptop 2 browser: `http://<Laptop 1 address>:8010/api/health` | `"status":"ok"` |
+| 6.8 | Laptop 2 browser: the same address with port **8000** | Does **not** open (the main backend is private) |
+| 6.9 | Game: **MoveMinds link** → address, `MM-STDA` → Connect | "Connected: Student A, 3 shapes."; greeting with the name |
+| 6.10 | Laptop 1: teacher sets Shape Quest to Medium. Laptop 2: Connect | 4 shapes |
+| 6.11 | Turn off Laptop 2's Wi-Fi, stop, Play again | Message "Cannot reach Laptop 1…"; the game still works |
 
-Evidence: video from two angles showing the shapes on the card; a wrong and a right tap; the card-lost message.
+Evidence: video from two angles; a wrong and a right tap; the card-lost message; both laptops for 6.9.
 Also rate H-13 in `docs/HEURISTIC_EVALUATION.md` (target size, text readability).
 
 ## 7. Five-user experiment with automatic logging

@@ -1,0 +1,9 @@
+{
+  "name": "MoveMindsAR",
+  "references": ["VuforiaScripts"],
+  "autoReferenced": true,
+  "versionDefines": [
+    { "name": "com.ptc.vuforia.engine", "expression": "[9.0.0,10.0.0)", "define": "MOVEMINDS_VUFORIA_9" },
+    { "name": "com.ptc.vuforia.engine", "expression": "10.0.0", "define": "MOVEMINDS_VUFORIA_10" }
+  ]
+}

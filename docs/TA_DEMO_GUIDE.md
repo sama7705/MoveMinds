@@ -6,17 +6,27 @@ simulated test as a real-webcam result.
 
 ## Before the TA arrives (15 min)
 
-- [ ] `INSTALL.md` §1–§3 done on the demo laptop (YOLO weights and DeepFace weights present).
+**Two laptops.** Laptop 1 = the whole MoveMinds app and camera features. Laptop 2 = Unity AR only.
+Each works without the other; Wi-Fi only adds the student's name and level to the AR game.
+
+**Laptop 1**
+
+- [ ] `INSTALL.md` §1–§3 done (YOLO weights and DeepFace weights present).
 - [ ] Demo database: `cd backend; $env:MOVEMIND_DB = "data/demo.db"; python -m tools.init_db --reset --demo`
-- [ ] Backend: `$env:PYTHONIOENCODING = "utf-8"; uvicorn app.main:app --port 8000` (same terminal).
-      For AR with the backend: add `--host 0.0.0.0`.
-- [ ] Frontend: `cd frontend; npm run dev` (development build: the gesture toast shows DollarPy evidence).
+- [ ] Double-click `start-laptop1.bat` (backend, AR link, frontend with the demo database). Write down the
+      address it prints for Laptop 2. (Development build: the gesture toast shows DollarPy evidence.)
 - [ ] Chrome/Edge at `http://localhost:5173`, camera allowed, good front lighting, a ball on the table.
 - [ ] A consenting team member already registered for face sign-in (or register live in block 6).
-- [ ] Unity project open with the printed `8q9pe` card (only if the AR app has been built; see block 3).
 - [ ] Open in tabs: `PROJECT_STATUS.md`, `docs/phase2/Scenarios.md`, `docs/HEURISTIC_EVALUATION.md`,
       `evaluation/MoveMinds_Experiment.xlsx`.
 - [ ] Mood/eye helpers Off, technique = Hand-hold (Comfort) at the start.
+
+**Laptop 2** (`ar/README.md`)
+
+- [ ] Unity open on the scene `ShapeQuestAR`, licence key entered, printed card flat on the table, webcam aimed at it.
+- [ ] Press Play once and check that the shapes appear; stop again.
+- [ ] Same Wi-Fi as Laptop 1 (or one phone hotspot for both): `http://<Laptop 1 address>:8010/api/health` opens in the browser.
+- [ ] In the game: **MoveMinds link** → address + `MM-STDA` → **Connect** → "Connected: Student A, 3 shapes."
 
 ## Requirement-by-requirement
 
@@ -52,13 +62,21 @@ Status: verified in the browser and by `test_context.py::test_full_crud_scenario
 4. Camera integration: one shared stream for every feature; Comfort → **Camera ⏸ Turn off** stops all camera
    features at once, **▶ Turn on** (click) restarts it.
 
-### 3. AR Shape Quest (Unity + Vuforia)
+### 3. AR Shape Quest (Laptop 2: Unity + Vuforia)
 
-If the team has built it (MANUAL_TESTING §6): card on the table → 3 shapes stand on it → move the
-camera (they stay anchored) → wrong tap shakes and names the shape → right tap jumps, star +1 →
-cover the card → "Card lost". **If it has not been built**, say so plainly and show the code
-(`ar/MoveMindsAR/Assets/MoveMindsAR/Scripts/ShapeQuestAR.cs`) and `ar/README.md`.
-Status: implemented; compiled only against stand-ins; **not run**.
+Move to Laptop 2; Laptop 1 keeps running.
+
+1. Press **Play**, aim at the card → 3 shapes stand on it and the question greets Student A.
+2. Move the card or the camera → the shapes stay on the card.
+3. Click a wrong shape (it shakes and names itself), then the right one (it jumps, star +1).
+4. Cover the card → "Point the camera at the stones card" and clicks do nothing; uncover → it continues.
+5. Context over Wi-Fi: Laptop 1 → Teacher (MM-TCH1) → Student A → Shape Quest level **Medium**. Laptop 2 →
+   **MoveMinds link** → **Connect** → 4 shapes.
+
+**Say:** two separate programs on two laptops; Laptop 2 asks Laptop 1 only for a name and a level, and the
+main backend is not open to the network. **If the Wi-Fi fails:** click **Play offline** and continue from step 2.
+**If the camera test has not been done yet, say so plainly**; `CardPreview` is not AR.
+Status: see `MANUAL_TESTING.md` §6.
 
 ### 4. Skeleton technique (MediaPipe + DollarPy)
 

@@ -14,3 +14,8 @@ MoveMindsAR/Assets/Resources/VuforiaConfiguration.asset*
 # Course package contents (import from the course file instead of copying it)
 MoveMindsAR/Assets/StreamingAssets/Vuforia/
 MoveMindsAR/Assets/Editor/Vuforia/
+# The card picture comes from the course package
+marker/*.pdf
+# Transfer package for the AR laptop (contains Vuforia and the course picture)
+dist/
+MoveMindsAR/Packages/com.ptc.vuforia.engine/

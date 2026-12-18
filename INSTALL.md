@@ -1,6 +1,8 @@
 # MoveMinds: Installation (all features)
 
 Tested on Windows 11 with Python 3.13.5, Node.js 22.17, Chrome/Edge (2026-12-18).
+**Demonstration set-up: two laptops.** Laptop 1 runs everything in §1–§4. Laptop 2 runs only the AR
+part (§5) and needs no Python or Node.js. Neither needs the other to work.
 The base app needs only §1. Each optional feature adds its own packages and models; the app
 starts without them and shows "not installed" for the missing feature.
 
@@ -11,7 +13,7 @@ starts without them and shows "not installed" for the missing feature.
 | Face identification + mood helper | `backend/requirements-face.txt` (DeepFace, TensorFlow, ~1.5 GB) | SFace (37 MB) + expression model (6 MB) → `%USERPROFILE%\.deepface\weights` | §3 |
 | Eye helper (gaze) | none extra | MediaPipe Face Landmarker (browser, runtime) | §1 |
 | Evaluation (workbooks, ANOVA, gaze heatmap) | `backend/requirements-analysis.txt` | none | §4 |
-| AR Shape Quest | Unity 2021.3.5f1, Vuforia Engine 10.12.3 | Course package `HCI (1).unitypackage` + free Vuforia Basic licence | §5 |
+| AR Shape Quest (**second laptop**) | Unity 2021.3.5f1, Vuforia Engine 9.8.13 | `MoveMindsAR_Laptop2.zip` + free Vuforia Basic licence | §5 |
 
 ## 1. Base app
 
@@ -86,13 +88,20 @@ Run these from the repository root (the folder that contains `evaluation/`). Exp
 to `backend/sessions/` (gitignored; change with `MOVEMIND_SESSIONS_DIR`).
 The `formulas` package is only used by the tests to recalculate the workbook formulas without Excel.
 
-## 5. AR (Unity + Vuforia)
+## 5. AR on Laptop 2 (Unity + Vuforia)
 
-Separate Unity project in `ar/`. Follow `ar/README.md` (Unity Hub → 2021.3.5f1, Vuforia 10.12.3,
-import `HCI (1).unitypackage` from the course `lab/` folder, Vuforia Basic licence key, AR Camera +
-Image Target `8q9pe`, menu **MoveMinds → Add Shape Quest to selected Image Target**). The licence
-key file (`VuforiaConfiguration.asset`) is gitignored. To let the AR app read a student's context,
-start the backend with `uvicorn app.main:app --host 0.0.0.0 --port 8000`.
+Full steps: **`AR_HANDOVER.md`** and `ar/README.md` (both are also in the ZIP). Not compiled or tested in Unity yet. In short:
+
+1. Laptop 2: Unity Hub (sign in, Personal licence), Unity editor **2021.3.5f1** and Git for Windows.
+2. Copy `ar/dist/MoveMindsAR_Laptop2.zip` from Laptop 1 by USB stick, extract it, and open the `MoveMindsAR` folder in
+   Unity Hub. The course target is inside; Unity downloads Vuforia. Menu **MoveMinds → Set up and test everything**.
+3. Enter your own Vuforia Basic licence key in Window → Vuforia Configuration.
+4. Open the scene `ShapeQuestAR` → **Play** → aim the webcam at the printed card.
+
+**Laptop 1, daily start:** double-click `start-laptop1.bat` (backend, AR link, frontend; demo
+database). It prints the address for Laptop 2. The main backend stays on `127.0.0.1`; only the
+read-only AR link (port 8010: a student's name and Shape Quest level) is open to the Wi-Fi.
+Do **not** start the main backend with `--host 0.0.0.0`: some of its routes have no sign-in.
 
 ## 6. Verify the installation
 
