@@ -1,3 +1,4 @@
+import { clearGazeMap, exportGazePoints, gazeStore, setEyeHelper } from '../gaze/gazeStore';
 import { moodStore, setMoodHelper } from '../face/mood';
 import { useEffect, type ReactNode } from 'react';
 import { DEV_TOOLS } from '../config';
@@ -20,7 +21,7 @@ function Row({ title, hint, children }: { title: string; hint: string; children:
   );
 }
 
-function Choice({ active, label, onSelect }: { active: boolean; label: string; onSelect: () => void }) {
+function Choice({ active = false, label, onSelect }: { active?: boolean; label: string; onSelect: () => void }) {
   return (
     <DwellButton
       onSelect={onSelect}
@@ -48,6 +49,7 @@ function Toggle({ k, on, update }: { k: keyof ComfortSettings; on: boolean; upda
 export function ComfortPanel() {
   const { settings, update, panelOpen, setPanelOpen } = useComfort();
   const moodEnabled = useStoreSelector(moodStore, (m) => m.enabled);
+  const eye = useStoreSelector(gazeStore, (g) => g);
   const { engine } = useGesture();
   const technique = useStoreSelector(interactionStore, (s) => s.technique);
 
@@ -104,6 +106,19 @@ export function ComfortPanel() {
           >
             <Choice active={moodEnabled} label="On" onSelect={() => setMoodHelper(true)} />
             <Choice active={!moodEnabled} label="Off" onSelect={() => setMoodHelper(false)} />
+          </Row>
+          <Row
+            title="Eye helper (camera)"
+            hint={`Optional. After a 9-star calibration the camera estimates roughly where you look; the part of the screen you look at most in 10 s glows softly. ${
+              eye.enabled ? (eye.calibration ? `Calibrated (error ≈ ${Math.round(eye.calibration.error * 100)}% of the screen).` : 'Not calibrated yet.') : ''
+            }${eye.status === 'error' ? ` Problem: ${eye.error}` : ''}`}
+          >
+            <Choice active={eye.enabled} label="On" onSelect={() => setEyeHelper(true)} />
+            <Choice active={!eye.enabled} label="Off" onSelect={() => setEyeHelper(false)} />
+            {eye.enabled && <Choice label="⭐ Calibrate" onSelect={() => (setPanelOpen(false), gazeStore.set({ calibrating: true }))} />}
+            {eye.enabled && <Choice active={eye.showMap} label="🗺️ Gaze map" onSelect={() => gazeStore.set({ showMap: !eye.showMap })} />}
+            {eye.enabled && eye.showMap && <Choice label="Clear map" onSelect={clearGazeMap} />}
+            {eye.enabled && DEV_TOOLS && <Choice label="Save map data" onSelect={exportGazePoints} />}
           </Row>
           <Row title="Hold time" hint="How long to hold your hand still to choose.">
             {DWELL_OPTIONS.map((ms) => (

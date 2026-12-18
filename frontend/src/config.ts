@@ -9,6 +9,10 @@ export const MEDIAPIPE = {
   poseModelUrl:
     import.meta.env.VITE_POSE_MODEL_URL ??
     'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',
+  /** Face landmark model with iris points (478 landmarks), used only by the optional eye helper. */
+  faceModelUrl:
+    import.meta.env.VITE_FACE_MODEL_URL ??
+    'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
 };
 
 export const BODY = {

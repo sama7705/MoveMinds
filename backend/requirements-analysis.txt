@@ -1,0 +1,11 @@
+# Evaluation / analysis tools only (not needed to run the app):
+#   tools/gaze_heatmap.py (lab Heatmap.ipynb), evaluation/anova.py, evaluation/make_workbook.py
+pip>=23
+numpy
+pandas
+openpyxl
+scipy
+statsmodels
+matplotlib
+seaborn
+opencv-python

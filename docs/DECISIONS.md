@@ -30,3 +30,5 @@
 | 2026-12-18 | Face ID with DeepFace SFace + OpenCV detector, cosine distance ≤ 0.55 (DeepFace's own threshold is 0.593) | No identification lab; reuses the expression lab's library; small model, runs on CPU; stricter = look-alikes become Unknown User |
 | 2026-12-18 | Face embeddings only in memory; reference photos only in gitignored `registered_faces/`; deleted with the user | Biometric data of children stays on the school computer |
 | 2026-12-18 | Mood helper is opt-in, 3-of-4 stability + 15 s cooldown, calm theme as an overlay attribute | Expressions are uncertain; the student's theme must come back unchanged |
+| 2026-12-18 | Gaze = MediaPipe Face Landmarker iris points in the browser + 9-point calibration (ridge regression) | No pupil-tracking lab; reuses the MediaPipe stack and the one camera stream; no extra install |
+| 2026-12-18 | Dominant region needs ≥ 60 valid samples (≥ 50 % of the window), ≥ 40 % share and a 10-point lead | Avoids highlighting from blinks, missing faces or spread-out looking |

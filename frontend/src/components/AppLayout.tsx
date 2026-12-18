@@ -1,3 +1,4 @@
+import { GazeRuntime } from '../gaze/GazeRuntime';
 import { MoodRuntime } from '../face/MoodRuntime';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
@@ -87,6 +88,7 @@ export function AppLayout() {
       <TechniqueRuntime />
       <GestureFeedback />
       <MoodRuntime />
+      <GazeRuntime />
       <HandCursor />
     </div>
   );
