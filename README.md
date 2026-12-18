@@ -1,7 +1,48 @@
-# MoveMind
+# MoveMinds
 
-Gesture-controlled learning app for children aged 6–10 (HCI Phase 1). Built from the
+Gesture-controlled learning app for children aged 6–10 and their teachers (CS484 HCI project).
+The code and some identifiers still use the earlier spelling "MoveMind" (e.g. `movemind.db`, `MM-` user IDs). Built from the
 `MoveMind — HCI Phase 1` Figma export and PDF frames.
+
+## Quick start (clone and run)
+
+Requirements: **Git**, **Node.js 20+** (tested 22.17), **Python 3.11+** (tested 3.13), **Chrome or
+Edge**, a **webcam**; optional Bluetooth adapter. Tested on Windows 11. The first start needs
+internet (npm/pip packages and the MediaPipe models).
+
+```powershell
+git clone https://github.com/<owner>/MoveMinds.git
+cd MoveMinds
+
+# Terminal 1 - backend (http://localhost:8000)
+cd backend
+python -m venv .venv
+.venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python -m tools.init_db            # optional: creates an empty database (no personal data)
+uvicorn app.main:app --port 8000
+
+# Terminal 2 - frontend (http://localhost:5173)
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173` in Chrome or Edge and allow the camera. Add `?dev=1` for developer
+mouse mode, or `?sim=1` for a simulated hand (no webcam needed).
+
+- **Database:** SQLite at `backend/data/movemind.db`, created automatically and **never committed**.
+  `python -m tools.init_db --reset` gives you a fresh empty one.
+- **Settings:** see `backend/.env.example` and `frontend/.env.example` (all optional).
+- **Models:** MediaPipe WASM is copied from `node_modules` on `npm run dev/build`; the hand and pose
+  `.task` models download from Google at runtime. DollarPy templates are in
+  `backend/app/gesture_templates/` (committed). Later features (YOLO etc.) list their model downloads
+  in their own section.
+- **Tests:** `cd backend && python -m pytest` and `cd frontend && npm test`.
+- **Private data never in Git:** database, raw recordings (`backend/recordings/`), registered faces,
+  experiment data, `.env` files, model weights (`*.pt`). See `.gitignore`.
+
+See `CONTRIBUTING.md` for the branch workflow and `PROJECT_STATUS.md` for requirement status.
 
 ## Overview
 
@@ -273,6 +314,20 @@ resumes on its own once a grown-up allows it in the browser.
 - Devices that require OS pairing must be paired in Windows settings beforehand.
 - Opening developer mode (`?dev=1`, keyboard shortcuts) is for developers, not part of the app.
 
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `npm run dev` fails copying MediaPipe | Run `npm install` first (the WASM files come from `node_modules/@mediapipe/tasks-vision`) |
+| Camera "in use" / black preview | Close other apps using the webcam (Teams, Zoom, Camera); the app retries every 3 s |
+| Camera blocked | Click the camera icon in the address bar → Allow, then reload (grown-up step) |
+| Hand not detected | More light, hand 40–80 cm from the camera, plain background |
+| App says the server is offline | Start the backend on port 8000; check `http://localhost:8000/api/health` |
+| CORS / WebSocket refused on another port or host | Set `MOVEMIND_ORIGINS` for the backend and `VITE_API_URL` / `VITE_WS_URL` for the frontend |
+| `pip install bleak` fails | Bluetooth is optional; the API starts without it (Demo mode still works) |
+| Port already in use | `uvicorn app.main:app --port 8001` and set `VITE_API_URL=http://localhost:8001`, `VITE_WS_URL=ws://localhost:8001/ws/gestures` |
+| Database errors after pulling a schema change | Stop the backend, `python -m tools.init_db --reset` (deletes local progress) |
+
 ## Structure
 
 ```
@@ -291,7 +346,8 @@ backend/app     FastAPI: main (health, questions, sessions), realtime (/ws/gestu
                 classifier (DollarPy), progress (SQLite), ble (Bleak), gesture_templates/
 backend/tools   template generator, add_template, calibrate, real_eval
 backend/tests   pytest suite
-backend/recordings  real webcam wrist trajectories (numbers only, no images) used for templates/validation
+backend/recordings  real webcam wrist trajectories (numbers only, no images) used for templates/validation;
+                    private, not in Git (tools/real_eval.py needs your own recordings)
 ```
 
 ## Status

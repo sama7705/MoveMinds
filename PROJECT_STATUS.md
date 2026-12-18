@@ -1,0 +1,47 @@
+# MoveMinds: Project Status
+
+Statuses: **Complete and verified** · **Implemented, needs manual verification** · **Partially implemented** · **Incorrect** · **Missing** · **Blocked**.
+"Verified" means a test was actually run; the evidence column says which kind (automated, simulated hand in browser, real webcam, real hardware).
+Owners are left unassigned until the team lead decides.
+
+Last updated: 2026-12-18 (baseline, before Phase 2 corrections).
+
+## Assessment requirements
+
+| # | Requirement | Course lab / lecture | Status | Evidence / notes | Branch | Depends on | Owner |
+|---|---|---|---|---|---|---|---|
+| P2 | Scenario | Lec3, PACT-Rev | Incorrect (single child scenario, no teacher) | Phase 1 `User_Scenario.png` | `docs/phase2-corrections` | — | — |
+| P2 | PACT | Lec3, PACT-Rev.pptx | Incorrect (no Lec3 sub-categories, no teacher) | Phase 1 `PACT.png` | `docs/phase2-corrections` | — | — |
+| P2 | Survey & critical analysis | Lab roadmap W3 (survey lab file not found) | Incorrect (children only, no responses) | Phase 1 survey docx | `docs/phase2-corrections` | Real responses | — |
+| P2 | Figma interface implemented | Lab 2 | Complete and verified (simulated hand) | 7 pages, all dwell-controlled | — | — | — |
+| P2 | MediaPipe skeleton + DollarPy | `Lab DollarPy MediaPipe.ipynb` | Partially implemented | Recognition works (real recordings: 32/68 right waves); no app action since wave controls were removed | `feature/mediapipe-dollarpy` | — | — |
+| P2 | Bluetooth UserID | W3 lab (file not found) | Complete and verified (Computer Bluetooth with real nearby devices) | Bleak scan → UserID → progress | — | — | — |
+| P2 | Socket programming | `serverPython/clientPython.ipynb`, lab3 chat | Complete and verified (automated) | FastAPI WebSocket `/ws/gestures` | — | — | — |
+| 1 | CRUD content based on context | — | Missing | Questions are a static JSON file | `feature/context-crud`, `feature/teacher-admin` | — | — |
+| 2 | Context-awareness services from scenario | Lec2/Lec6 | Partially implemented | Per-player level + comfort only | `feature/context-crud` | 1 | — |
+| 3 | Multiple AR objects on a physical surface | `No Device Attached.docx` (Unity + Vuforia image target), `HCI (1).unitypackage`, Lab 9 Unity | Missing | Course technique is a separate Unity app | `feature/ar` | Unity 2021.3, Vuforia licence | — |
+| 4 | YOLO detection + tracking | `YOLOV11.ipynb`, `yolo.ipynb`, `task4_Fruit_Detection.ipynb` | Missing | — | `feature/yolo-dollarpy` | `ultralytics` | — |
+| 5 | DollarPy action recognition, objects + skeletons | `Lab DollarPy MediaPipe.ipynb` | Partially implemented (skeleton only, no action) | DollarPy + direction validation from ordered points | `feature/yolo-dollarpy`, `feature/mediapipe-dollarpy` | 4 | — |
+| 6 | Face identification + registration | **Identification lab not found**; `facial_landmarks.ipynb` (dlib 68 points) only | Missing / partly blocked | `registered_faces/` must stay out of Git | `feature/face-identification` | Consented images | — |
+| 7 | Facial expression + adaptive UI | `facial-expression.ipynb` (DeepFace) | Missing | — | `feature/expression-adaptation` | `deepface` | — |
+| 8 | Gaze, heatmap, 4 regions, adaptive UI | `Heatmap.ipynb` (seaborn KDE over app screenshot); **pupil-tracking code not found** | Missing | — | `feature/gaze-heatmap` | — | — |
+| 9 | Experiments with 5 users | Lab 2/9: "compare 2 interaction techniques" | Missing | Needs real participants + consent | `feature/evaluation` | 4, 5 | — |
+| 10 | Results + ANOVA | **No ANOVA material found** | Missing | — | `feature/evaluation` | 9 | — |
+| 11 | Heuristic evaluation of the real app | `Lec11-Heuristics-Evaluation.pdf` (Nielsen 10, severity 0–4, 3–5 evaluators) | Missing | — | `feature/evaluation` | Finished app | — |
+
+## Testing status (baseline)
+
+| Check | Result |
+|---|---|
+| Backend `python -m pytest` | 58 passed (2026-12-18) |
+| Frontend `npm test` | 60 passed (2026-12-18) |
+| Frontend `npm run build` | Succeeds (2026-12-18) |
+| Real webcam gameplay | Not formally tested |
+
+## Course materials still missing
+
+- Face **identification** lab (only facial landmarks with dlib was found).
+- Gaze / pupil-tracking code (only the heatmap plotting notebook was found).
+- Bluetooth lab (W3) and survey/questionnaire lab material.
+- ANOVA / experimental statistics material.
+- Phase III/IV grading forms and the instructor's written feedback.

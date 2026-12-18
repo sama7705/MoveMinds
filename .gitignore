@@ -10,7 +10,13 @@ venv/
 
 # Secrets
 .env*
+!.env.example
 *.key
+# Temporary files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
 *.pem
 
 # Private user data (never commit): database, raw body-landmark recordings,
