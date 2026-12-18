@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { logExperiment } from '../experiment/experimentLog';
+import { useEffect, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
 import { DwellButton } from '../components/DwellButton';
@@ -41,6 +42,9 @@ function Game({ category }: { category: Category }) {
     teacherName: learning.store.get().context?.teacherName ?? null,
   }));
   const game = useGameSession(category.id, SESSION_LENGTH, round.questions);
+  // Experiment timing (experiment/experimentLog.ts; only active with ?participant=P01).
+  const shownAt = useRef(0);
+  const roundStart = useRef(0);
   const [paused, setPaused] = useState(false);
   const realtime = useRealtime();
   const bt = useBluetooth();
@@ -51,9 +55,15 @@ function Game({ category }: { category: Category }) {
   useRealtimeSession(userId ? { categoryId: category.id, level: round.level, userId } : { categoryId: category.id, level: round.level });
   useEffect(() => {
     if (game.question) realtime.sendEvent('question.shown', { questionId: game.question.id, index: game.index });
+    if (game.question) {
+      shownAt.current = performance.now();
+      if (game.index === 0) roundStart.current = shownAt.current;
+      logExperiment(game.index === 0 ? 'round.start' : 'question.shown', { subject: category.id, level: round.level, index: game.index, total: game.total });
+    }
   }, [game.question, game.index, realtime]);
   useEffect(() => {
     if (game.lastAnswer) realtime.sendEvent('answer', { questionId: game.lastAnswer.questionId, isCorrect: game.lastAnswer.isCorrect });
+    if (game.lastAnswer) logExperiment('answer', { subject: category.id, index: game.index, correct: game.lastAnswer.isCorrect, ms: Math.round(performance.now() - shownAt.current) });
   }, [game.lastAnswer, realtime]);
 
   const answering = game.phase === 'answering' && !paused;
@@ -125,6 +135,7 @@ function Game({ category }: { category: Category }) {
 
   useEffect(() => {
     if (game.result) {
+      logExperiment('round.end', { subject: category.id, level: round.level, correct: game.result.correct, total: game.result.total, ms: Math.round(performance.now() - roundStart.current) });
       if (userId) bt.finishSession();
       const outcome = learning.finishRound(category.id, {
         level: round.level,

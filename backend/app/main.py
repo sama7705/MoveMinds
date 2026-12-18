@@ -16,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from .ble import router as ble_router
+from .experiment import router as experiment_router
 from .face_routes import router as face_router
 from .vision_routes import router as vision_router
 from .context import router as context_router
@@ -41,6 +42,7 @@ app.include_router(ble_router)
 app.include_router(context_router)
 app.include_router(vision_router)
 app.include_router(face_router)
+app.include_router(experiment_router)
 
 
 class AnswerRecord(BaseModel):

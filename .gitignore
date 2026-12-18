@@ -32,3 +32,6 @@ backend/sessions/
 
 # Downloaded pretrained models (YOLO, DeepFace)
 backend/models/
+
+# Evaluation outputs and participant logs (never commit real data)
+evaluation/output/

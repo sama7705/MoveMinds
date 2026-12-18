@@ -1,3 +1,4 @@
+import { ExperimentLogger } from '../experiment/ExperimentLogger';
 import { GazeRuntime } from '../gaze/GazeRuntime';
 import { MoodRuntime } from '../face/MoodRuntime';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
@@ -89,6 +90,7 @@ export function AppLayout() {
       <GestureFeedback />
       <MoodRuntime />
       <GazeRuntime />
+      <ExperimentLogger />
       <HandCursor />
     </div>
   );
