@@ -1,0 +1,16 @@
+# Unity generated folders (recreated by the editor)
+MoveMindsAR/[Ll]ibrary/
+MoveMindsAR/[Tt]emp/
+MoveMindsAR/[Oo]bj/
+MoveMindsAR/[Bb]uild/
+MoveMindsAR/[Bb]uilds/
+MoveMindsAR/[Ll]ogs/
+MoveMindsAR/[Uu]ser[Ss]ettings/
+MoveMindsAR/*.csproj
+MoveMindsAR/*.sln
+MoveMindsAR/*.apk
+# Vuforia licence key lives in this asset: never commit it
+MoveMindsAR/Assets/Resources/VuforiaConfiguration.asset*
+# Course package contents (import from the course file instead of copying it)
+MoveMindsAR/Assets/StreamingAssets/Vuforia/
+MoveMindsAR/Assets/Editor/Vuforia/
