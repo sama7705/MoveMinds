@@ -27,3 +27,6 @@
 | 2026-12-18 | Browser owns the camera; object mode streams 320 px JPEG frames over `/ws/vision` (≤12 fps, one frame in flight, 3 s reply watchdog) | One process opens the webcam; no second capture in Python |
 | 2026-12-18 | Technique switch in the Comfort panel (hand hold / body moves / object moves); `?technique=` for experiments | Experiment needs both techniques with identical tasks |
 | 2026-12-18 | Open-palm scrolling is off in body-moves mode (swipe down scrolls) | Arm swipes are made with an open hand and dragged the page |
+| 2026-12-18 | Face ID with DeepFace SFace + OpenCV detector, cosine distance ≤ 0.55 (DeepFace's own threshold is 0.593) | No identification lab; reuses the expression lab's library; small model, runs on CPU; stricter = look-alikes become Unknown User |
+| 2026-12-18 | Face embeddings only in memory; reference photos only in gitignored `registered_faces/`; deleted with the user | Biometric data of children stays on the school computer |
+| 2026-12-18 | Mood helper is opt-in, 3-of-4 stability + 15 s cooldown, calm theme as an overlay attribute | Expressions are uncertain; the student's theme must come back unchanged |

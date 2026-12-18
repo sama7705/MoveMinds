@@ -49,7 +49,10 @@ function SignIn({ need, onSignedIn }: { need: Role; onSignedIn: (u: StaffUser) =
           .filter((u) => (need === 'admin' ? u.role === 'admin' : true))
           .sort((a, b) => Number(b.role === need) - Number(a.role === need) || a.name.localeCompare(b.name));
         setStaff(allowed);
-        if (allowed.length) setUserId(allowed[0].userId);
+        // ?user=MM-XXXX comes from face identification: it only preselects the name, the PIN is still required.
+        const suggested = new URLSearchParams(window.location.search).get('user');
+        if (suggested && allowed.some((u) => u.userId === suggested)) setUserId(suggested);
+        else if (allowed.length) setUserId(allowed[0].userId);
       })
       .catch((e) => setError(errorMessage(e)));
   }, [need]);

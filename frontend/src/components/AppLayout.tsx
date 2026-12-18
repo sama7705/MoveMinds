@@ -1,3 +1,4 @@
+import { MoodRuntime } from '../face/MoodRuntime';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { DEV_TOOLS } from '../config';
@@ -85,6 +86,7 @@ export function AppLayout() {
       )}
       <TechniqueRuntime />
       <GestureFeedback />
+      <MoodRuntime />
       <HandCursor />
     </div>
   );

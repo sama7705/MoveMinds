@@ -64,6 +64,22 @@ function Game({ category }: { category: Category }) {
   const [repeatKey, setRepeatKey] = useState(0);
   useEffect(() => setFocus(0), [game.index]);
 
+  // Mood helper (face/MoodRuntime.tsx) offers help: a hint greys out one wrong answer, a break pauses.
+  const [hinted, setHinted] = useState<string | null>(null);
+  useEffect(() => setHinted(null), [game.index]);
+  useEffect(() => {
+    const onHelp = (e: Event) => {
+      const kind = (e as CustomEvent<'hint' | 'break'>).detail;
+      if (kind === 'break') setPaused(true);
+      if (kind === 'hint' && game.phase === 'answering') {
+        const wrong = game.question.choices.filter((c) => c !== game.question.answer);
+        setHinted(wrong[Math.floor(Math.random() * wrong.length)] ?? null);
+      }
+    };
+    window.addEventListener('movemind:help', onHelp);
+    return () => window.removeEventListener('movemind:help', onHelp);
+  }, [game.phase, game.question]);
+
   useGestureCommands({
     swipe_left: () => {
       if (!answering || !game.question) return null;
@@ -190,11 +206,12 @@ function Game({ category }: { category: Category }) {
             const focused = swiping && answering && i === focus;
             const correct = choice === q.answer;
             const reveal = game.phase === 'feedback';
+            const removed = !reveal && choice === hinted;
             return (
               <DwellButton
                 key={choice}
                 onSelect={() => game.select(choice)}
-                disabled={!answering}
+                disabled={!answering || removed}
                 aria-label={`Answer ${choice}`}
                 data-focused={focused || undefined}
                 className={cn(
@@ -202,6 +219,7 @@ function Game({ category }: { category: Category }) {
                   'flex h-[11.5rem] items-center justify-center break-words rounded-[2rem] px-4 font-bold text-ink [@media(max-height:820px)]:h-[9.5rem]',
                   q.choices.some((c) => c.length > 7) ? 'text-[2.4rem] leading-tight' : 'text-[3.75rem]',
                   !reveal && 'bg-white',
+                  removed && 'opacity-30 line-through',
                   reveal && correct && 'bg-success ring-4 ring-success',
                   reveal && chosen && !correct && 'bg-coral',
                   reveal && !chosen && !correct && 'bg-white opacity-50',

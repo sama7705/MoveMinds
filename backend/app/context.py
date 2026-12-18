@@ -512,6 +512,10 @@ def delete_user(user_id: UserId, staff: Annotated[Staff, Depends(require_admin)]
         for t, uid in list(TOKENS.items()):
             if uid == user_id:
                 TOKENS.pop(t)
+    # Deleting a user also deletes their face reference images (biometric data).
+    from . import face
+
+    face.GALLERY.forget(user_id)
 
 
 # Students (teacher) ----------------------------------------------------------------------------

@@ -1,4 +1,8 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useCamera } from '../camera/CameraContext';
+import { captureJpeg } from '../face/capture';
+import { faceApi, identifyMessage, type IdentifyResult } from '../face/faceApi';
 import { DEV_TOOLS } from '../config';
 import { useBluetooth, useBluetoothState } from '../bluetooth/BluetoothContext';
 import { deviceLabel } from '../bluetooth/computerBluetooth';
@@ -50,6 +54,67 @@ const STATUS_TEXT = {
  * browsers only allow after a physical click or tap. Computer Bluetooth (server-side Bleak scan)
  * avoids the chooser, so it is hand-hold only.
  */
+/** "Look at the camera": face identification. Students open with their context; staff go to the PIN screen. */
+function FaceSection({ onDone }: { onDone: () => void }) {
+  const { stream } = useCamera();
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<IdentifyResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  async function lookAtCamera() {
+    setBusy(true);
+    setError(null);
+    setResult(null);
+    try {
+      const jpeg = await captureJpeg(stream);
+      if (!jpeg) throw new Error('The camera is not ready yet.');
+      const r = await faceApi.identify(jpeg);
+      setResult(r);
+      if (r.status === 'known' && !r.requiresPin) selectClassStudent({ userId: r.userId, name: r.name, avatar: r.avatar });
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const staff = result?.status === 'known' && result.requiresPin ? result : null;
+  return (
+    <Section
+      title="📷 Look at the camera"
+      hint="Face identification runs on the school's own computer. It only finds students registered by a teacher with consent; teachers and admins still type their PIN."
+    >
+      <Choice label={busy ? '📷 Looking…' : '📷 Who am I?'} onSelect={() => !busy && void lookAtCamera()} />
+      {result && (
+        <p
+          role="status"
+          data-testid="face-result"
+          className={cn('w-full rounded-2xl px-5 py-3 text-[1.25rem] font-bold text-ink', result.status === 'known' ? 'bg-mint' : 'bg-sun')}
+        >
+          {result.status === 'known' && `${result.avatar} `}
+          {identifyMessage(result)}
+        </p>
+      )}
+      {staff && (
+        <Choice
+          adultClick
+          label={`🔒 Go to ${staff.role === 'admin' ? 'admin' : 'teacher'} sign-in`}
+          onSelect={() => {
+            onDone();
+            navigate(`/${staff.role === 'admin' ? 'admin' : 'teacher'}?user=${staff.userId}`);
+          }}
+        />
+      )}
+      {error && (
+        <p role="alert" className="w-full rounded-2xl bg-coral px-5 py-3 text-[1.05rem] text-ink">
+          {error}
+        </p>
+      )}
+    </Section>
+  );
+}
+
 export function PlayerPanel() {
   const bt = useBluetooth();
   const s = useBluetoothState((x) => x);
@@ -124,6 +189,8 @@ export function PlayerPanel() {
               )}
             </Section>
           )}
+
+          <FaceSection onDone={() => bt.setPanelOpen(false)} />
 
           {s.error && (
             <p role="alert" className="rounded-2xl bg-coral px-5 py-3 text-[1.05rem] text-ink" data-testid="bt-error">

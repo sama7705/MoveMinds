@@ -153,6 +153,12 @@ export const staffApi = {
     call<UserRow>('PUT', `/api/users/${id}`, u),
   deleteUser: (id: string) => call<void>('DELETE', `/api/users/${id}`),
 
+  // Face registration (teacher/admin, with consent). Images stay on this school's server.
+  registerFace: (userId: string, jpeg: string, consent: boolean) =>
+    call<{ saved: boolean; images: number; role: Role }>('POST', '/api/face/register', { userId, jpeg, consent }),
+  forgetFace: (userId: string) => call<void>('DELETE', `/api/face/${userId}`),
+  registeredFaces: () => call<Record<string, number>>('GET', '/api/face/registered'),
+
   settings: () => call<Settings>('GET', '/api/settings'),
   saveSettings: (s: Settings) => call<Settings>('PUT', '/api/settings', s),
 };

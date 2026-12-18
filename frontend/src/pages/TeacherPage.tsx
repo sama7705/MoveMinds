@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { staffApi, type AssignmentRow, type ContentInput, type ContentRow, type Preferences, type StudentRow } from '../api/staff';
 import { CATEGORIES, getCategory, type CategoryId, type Level } from '../data/content';
+import { FaceRegistration, useRegisteredFaces } from '../face/FaceRegistration';
 import { selectClassStudent } from '../learning/classSelection';
 import type { Theme } from '../learning/LearningController';
 import { LEVEL_LABEL, LEVELS } from '../learning/rules';
@@ -85,6 +86,7 @@ function TeacherHome({ user }: { user: StaffUser }) {
 
 function Students({ students, onChanged }: { students: StudentRow[]; onChanged: () => Promise<void> }) {
   const navigate = useNavigate();
+  const [faces, refreshFaces] = useRegisteredFaces();
   if (!students.length) return <p className="rounded-2xl bg-white p-6 text-muted">No students in your class yet. An admin registers students and assigns them to you.</p>;
   return (
     <div className="flex flex-col gap-4">
@@ -127,6 +129,7 @@ function Students({ students, onChanged }: { students: StudentRow[]; onChanged: 
             </div>
             <PreferencesForm student={s} onSaved={onChanged} />
           </div>
+          <FaceRegistration userId={s.userId} name={s.name} registered={faces[s.userId] ?? 0} onChanged={refreshFaces} />
         </section>
       ))}
     </div>

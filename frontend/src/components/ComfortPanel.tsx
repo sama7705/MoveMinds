@@ -1,3 +1,4 @@
+import { moodStore, setMoodHelper } from '../face/mood';
 import { useEffect, type ReactNode } from 'react';
 import { DEV_TOOLS } from '../config';
 import { DWELL_OPTIONS, useComfort, type ComfortSettings } from '../settings/ComfortContext';
@@ -46,6 +47,7 @@ function Toggle({ k, on, update }: { k: keyof ComfortSettings; on: boolean; upda
 /** Comfort settings (Flexibility & Efficiency): every control is itself a hold-to-select target. */
 export function ComfortPanel() {
   const { settings, update, panelOpen, setPanelOpen } = useComfort();
+  const moodEnabled = useStoreSelector(moodStore, (m) => m.enabled);
   const { engine } = useGesture();
   const technique = useStoreSelector(interactionStore, (s) => s.technique);
 
@@ -96,6 +98,13 @@ export function ComfortPanel() {
               ))}
             </div>
           </div>
+          <Row
+            title="Mood helper (camera)"
+            hint="Optional. The camera guesses your expression and the screen can cheer you on, calm down or offer help. It can be wrong, keeps nothing and never changes your score."
+          >
+            <Choice active={moodEnabled} label="On" onSelect={() => setMoodHelper(true)} />
+            <Choice active={!moodEnabled} label="Off" onSelect={() => setMoodHelper(false)} />
+          </Row>
           <Row title="Hold time" hint="How long to hold your hand still to choose.">
             {DWELL_OPTIONS.map((ms) => (
               <Choice key={ms} active={settings.dwellMs === ms} label={`${ms / 1000}s`} onSelect={() => update({ dwellMs: ms })} />

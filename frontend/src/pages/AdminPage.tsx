@@ -1,5 +1,6 @@
 // Admin interface: registered users and their roles, authorised registration (with guardian
 // consent for students and a PIN for teachers/admins) and system settings.
+import { FaceRegistration, useRegisteredFaces } from '../face/FaceRegistration';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { staffApi, type Role, type Settings, type UserRow } from '../api/staff';
 import { AVATARS } from '../bluetooth/players';
@@ -14,6 +15,7 @@ export function AdminPage() {
 }
 
 function AdminHome({ user }: { user: StaffUser }) {
+  const [faces, refreshFaces] = useRegisteredFaces();
   const [users, setUsers] = useState<UserRow[]>([]);
   const [error, setError] = useState<string | null>(null);
   const reload = useCallback(async () => {
@@ -44,7 +46,7 @@ function AdminHome({ user }: { user: StaffUser }) {
         <section className="flex flex-col gap-3">
           <h2 className="text-[1.4rem] font-bold text-ink">Registered users ({users.length})</h2>
           {users.map((u) => (
-            <UserCard key={u.userId} u={u} self={u.userId === user.userId} teachers={teachers} onChanged={reload} />
+            <UserCard key={u.userId} u={u} self={u.userId === user.userId} teachers={teachers} onChanged={reload} faces={faces} refreshFaces={refreshFaces} />
           ))}
         </section>
       </div>
@@ -147,7 +149,7 @@ function RegisterForm({ teachers, onCreated }: { teachers: UserRow[]; onCreated:
   );
 }
 
-function UserCard({ u, self, teachers, onChanged }: { u: UserRow; self: boolean; teachers: UserRow[]; onChanged: () => Promise<void> }) {
+function UserCard({ u, self, teachers, onChanged, faces, refreshFaces }: { u: UserRow; self: boolean; teachers: UserRow[]; onChanged: () => Promise<void>; faces: Record<string, number>; refreshFaces: () => void }) {
   const [role, setRole] = useState<Role>(u.role);
   const [teacherId, setTeacherId] = useState(u.teacherId ?? '');
   const [pin, setPin] = useState('');
@@ -235,6 +237,7 @@ function UserCard({ u, self, teachers, onChanged }: { u: UserRow; self: boolean;
           <Notice kind={msg.kind}>{msg.text}</Notice>
         </div>
       )}
+      <FaceRegistration userId={u.userId} name={u.name} registered={faces[u.userId] ?? 0} onChanged={refreshFaces} />
     </article>
   );
 }

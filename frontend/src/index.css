@@ -98,3 +98,13 @@ html[data-dev-pointer="true"] .staff-area,
 html[data-dev-pointer="true"] .staff-area * {
   cursor: auto !important;
 }
+
+/* Mood helper: calm blue colours while the helper sees a sad expression. Declared after the
+   themes so it wins; removing the attribute brings the student's own theme straight back. */
+html[data-mood="calm"] {
+  --color-canvas: #eaf4ff;
+  --color-brand: #2f6fb0;
+  --color-brand-dark: #1f5288;
+  --color-lavender: #d5e8fb;
+  transition: background-color 0.8s ease;
+}
