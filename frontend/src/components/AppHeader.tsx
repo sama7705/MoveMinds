@@ -1,3 +1,4 @@
+import { TechniquePill } from '../interaction/TechniquePill';
 import { useNavigate } from 'react-router-dom';
 import { useBluetooth, useBluetoothState } from '../bluetooth/BluetoothContext';
 import { useLearningState } from '../learning/LearningContext';
@@ -19,6 +20,7 @@ export function AppHeader({ showHome = false }: { showHome?: boolean }) {
       <Logo />
       <div className="flex items-center gap-5">
         <StatusPill />
+        <TechniquePill />
         {showHome && (
           <DwellButton onSelect={() => navigate('/')} aria-label="Back to home" className={pill}>
             ⌂ Home

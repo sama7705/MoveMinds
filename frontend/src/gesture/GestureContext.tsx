@@ -10,6 +10,7 @@ import { MediaPipeHandTracker } from './MediaPipeHandTracker';
 import { MediaPipePoseTracker } from './MediaPipePoseTracker';
 import { classifyPose, palmCenter } from './handPose';
 import { OneEuroFilter } from './OneEuroFilter';
+import { interactionStore } from '../interaction/commands';
 import { PalmScroller, type ScrollStatus } from './PalmScroller';
 import { cameraToViewport, viewportToCamera } from './pointerMapping';
 import { SimulatedBodyTracker, SimulatedHandTracker, simState, type SimPose } from './SimulatedHandTracker';
@@ -206,7 +207,10 @@ export function GestureProvider({ children }: { children: ReactNode }) {
             };
             Object.assign(patch, { pointer, landmarks: frame.landmarks, handState: 'detected', pose });
             hand = { landmarks: frame.landmarks, pose };
-            const { status, ended } = scroller.update(now, { pose, palm: palmCenter(frame.landmarks), pointer });
+            // Body-moves mode: arm swipes are made with an open hand, so open-palm scrolling is off
+            // there (swipe down scrolls instead); otherwise every swipe could also drag the page.
+            const palmScroll = interactionStore.get().technique !== 'skeleton';
+            const { status, ended } = scroller.update(now, { pose: palmScroll ? pose : null, palm: palmScroll ? palmCenter(frame.landmarks) : null, pointer });
             publishScroll(status);
             if (ended) engine.reset(now);
           } else {

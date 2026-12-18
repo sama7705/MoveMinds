@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
 import { DwellButton } from '../components/DwellButton';
@@ -6,6 +7,10 @@ import { CATEGORIES } from '../data/content';
 import { LevelBadge } from '../components/LevelBadge';
 import { useLearning, useLearningState } from '../learning/LearningContext';
 import { useSettings } from '../learning/useSettings';
+import { useStoreSelector } from '../gesture/store';
+import { interactionStore } from '../interaction/commands';
+import { useGestureCommands } from '../interaction/useGestureCommands';
+import { cn } from '../lib/cn';
 
 export function CategoryPage() {
   const navigate = useNavigate();
@@ -17,13 +22,35 @@ export function CategoryPage() {
   // Individual context: only the subjects this student may open (all four unless the teacher assigned some).
   const subjects = CATEGORIES.filter((c) => !context || context.subjects.includes(c.id));
   const guestBlocked = learner.guest && settings?.allowGuest === false;
+  const swiping = useStoreSelector(interactionStore, (s) => s.technique !== 'hand');
+  const [focus, setFocus] = useState(0);
+  const at = Math.min(focus, Math.max(0, subjects.length - 1));
+  const move = (step: number) => {
+    if (guestBlocked || !subjects.length) return null;
+    const next = (at + step + subjects.length) % subjects.length;
+    setFocus(next);
+    return `Highlighted ${subjects[next].title}`;
+  };
+  useGestureCommands({
+    swipe_left: () => move(-1),
+    swipe_right: () => move(1),
+    swipe_up: () => {
+      if (guestBlocked || !subjects[at]) return null;
+      navigate(`/play/${subjects[at].id}`);
+      return `Opened ${subjects[at].title}`;
+    },
+  });
 
   return (
     <>
       <AppHeader showHome />
       <main className="px-6 lg:px-[4.25rem] pb-10 pt-8">
         <h1 className="text-[3.25rem] font-bold leading-tight text-ink">What Do You Want to Learn?</h1>
-        <p className="mt-2 text-[1.4rem] text-muted">✋ Move your hand over a card and hold until the purple circle fills.</p>
+        <p className="mt-2 text-[1.4rem] text-muted">
+          {swiping
+            ? '👈 👉 Swipe to pick a subject · 👆 Swipe up to open it (or hold your hand on a card)'
+            : '✋ Move your hand over a card and hold until the purple circle fills.'}
+        </p>
         <p className="mt-2 text-[1.15rem] text-muted" data-testid="learner-line">
           {learner.guest
             ? '🙂 Playing as Guest (no device): levels are kept only until this tab is closed.'
@@ -41,14 +68,15 @@ export function CategoryPage() {
         )}
 
         <div className="mt-10 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-2">
-          {!guestBlocked && subjects.map((c) => {
+          {!guestBlocked && subjects.map((c, i) => {
             const { level, byTeacher } = learning.levelFor(c.id);
             return (
             <DwellButton
               key={c.id}
               onSelect={() => navigate(`/play/${c.id}`)}
               aria-label={`${c.title}: ${c.description}`}
-              className="flex min-h-[14rem] items-center gap-9 rounded-[2rem] bg-white p-8 text-left"
+              data-focused={(swiping && i === at) || undefined}
+              className={cn('flex min-h-[14rem] items-center gap-9 rounded-[2rem] bg-white p-8 text-left', swiping && i === at && 'ring-[6px] ring-brand shadow-xl shadow-brand/30')}
             >
               {({ progress }) => (
                 <>

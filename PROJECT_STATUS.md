@@ -6,7 +6,7 @@ Owners are left unassigned until the team lead decides; the proposed split is in
 
 Repository: https://github.com/sama7705/MoveMinds (private, verified 2026-12-18: GitHub reports `PRIVATE`, anonymous access returns 404). 12 branches pushed.
 
-Last updated: 2026-12-18 (Milestones 1 and 2).
+Last updated: 2026-12-18 (Milestones 1 and 2; Milestone 3 interaction pipelines).
 
 ## Assessment requirements
 
@@ -16,14 +16,14 @@ Last updated: 2026-12-18 (Milestones 1 and 2).
 | P2 | PACT | Lec3, PACT-Rev.pptx | Implemented, needs team review | `docs/phase2/PACT.md` (student, teacher, admin; PACT→design table) | `docs/phase2-corrections` | — | — |
 | P2 | Survey & critical analysis | Lab roadmap W3 (survey lab file not found) | Partially implemented (blocked on real responses) | `docs/phase2/Questionnaires.md` (children, teachers, parents); `Critical_Analysis.md` structure, findings PENDING | `docs/phase2-corrections` | Real responses | — |
 | P2 | Figma interface implemented | Lab 2 | Complete and verified (simulated hand) | 7 pages, all dwell-controlled | — | — | — |
-| P2 | MediaPipe skeleton + DollarPy | `Lab DollarPy MediaPipe.ipynb` | Partially implemented | Recognition works (real recordings: 32/68 right waves); no app action since wave controls were removed | `feature/mediapipe-dollarpy` | — | — |
+| P2 | MediaPipe skeleton + DollarPy | `Lab DollarPy MediaPipe.ipynb` | Complete and verified (automated + simulated body in browser); real webcam NOT yet tested | Body landmarks → wrist trajectory → DollarPy ($P) shape → direction from ordered points → command → GUI action (highlight / choose / next / scroll / repeat). Browser run 2026-12-18 with the scripted sim body: subject opened, answer highlighted, chosen, next question, circle repeated the question | `feature/mediapipe-dollarpy` | — | — |
 | P2 | Bluetooth UserID | W3 lab (file not found) | Complete and verified (Computer Bluetooth with real nearby devices) | Bleak scan → UserID → progress | — | — | — |
 | P2 | Socket programming | `serverPython/clientPython.ipynb`, lab3 chat | Complete and verified (automated) | FastAPI WebSocket `/ws/gestures` | — | — | — |
 | 1 | CRUD content based on context | — | Complete and verified (automated + browser) | Teacher questions/assignments CRUD; 14-step demo run in the browser on 2026-12-18; `test_context.py` | `feature/context-crud`, `feature/teacher-admin` | — | — |
 | 2 | Context-awareness services from scenario | Lec2/Lec6 | Implemented (individual context); camera-based services in later milestones | Subjects, fixed level, teacher questions, theme, comfort per student | `feature/context-crud` | 1 | — |
 | 3 | Multiple AR objects on a physical surface | `No Device Attached.docx` (Unity + Vuforia image target), `HCI (1).unitypackage`, Lab 9 Unity | Missing | Course technique is a separate Unity app | `feature/ar` | Unity 2021.3, Vuforia licence | — |
-| 4 | YOLO detection + tracking | `YOLOV11.ipynb`, `yolo.ipynb`, `task4_Fruit_Detection.ipynb` | Missing | — | `feature/yolo-dollarpy` | `ultralytics` | — |
-| 5 | DollarPy action recognition, objects + skeletons | `Lab DollarPy MediaPipe.ipynb` | Partially implemented (skeleton only, no action) | DollarPy + direction validation from ordered points | `feature/yolo-dollarpy`, `feature/mediapipe-dollarpy` | 4 | — |
+| 4 | YOLO detection + tracking | `YOLOV11.ipynb`, `yolo.ipynb`, `task4_Fruit_Detection.ipynb` | Complete and verified (automated + simulated object video); real webcam with a physical object NOT yet tested | Pretrained YOLO11n (COCO: sports ball, apple, orange, bottle, cup); persistent IDs (centroid tracker), boxes/labels/confidence/trail overlay; browser stays the camera owner and streams 320 px frames to `/ws/vision`. Real-YOLO test uses a photo moved across the frame; browser run used a drawn orange disc as canvas video | `feature/yolo-dollarpy` | `requirements-vision.txt`, `python -m tools.download_models` | — |
+| 5 | DollarPy action recognition, objects + skeletons | `Lab DollarPy MediaPipe.ipynb` | Complete and verified (automated + simulated input) | One shared recognizer (`backend/app/strokes.py`) for both techniques: DollarPy picks the shape (line_h / line_v / circle / wave), the ordered trajectory gives the direction (DollarPy alone cannot, test `test_dollarpy_alone_cannot_tell_left_from_right`). Same vocabulary and dispatcher (`frontend/src/interaction/commands.ts`) | both | 4 | — |
 | 6 | Face identification + registration | **Identification lab not found**; `facial_landmarks.ipynb` (dlib 68 points) only | Missing / partly blocked | `registered_faces/` must stay out of Git | `feature/face-identification` | Consented images | — |
 | 7 | Facial expression + adaptive UI | `facial-expression.ipynb` (DeepFace) | Missing | — | `feature/expression-adaptation` | `deepface` | — |
 | 8 | Gaze, heatmap, 4 regions, adaptive UI | `Heatmap.ipynb` (seaborn KDE over app screenshot); **pupil-tracking code not found** | Missing | — | `feature/gaze-heatmap` | — | — |
@@ -35,12 +35,15 @@ Last updated: 2026-12-18 (Milestones 1 and 2).
 
 | Check | Result |
 |---|---|
-| Backend `python -m pytest` | 73 passed (2026-12-18, after Milestone 2) |
-| Frontend `npm test` | 65 passed (2026-12-18, after Milestone 2 + class-list fix) |
+| Backend `python -m pytest` | 93 passed (2026-12-18, after Milestone 3 pipelines; includes a real-YOLO test on a moved photo) |
+| Frontend `npm test` | 70 passed (2026-12-18, after Milestone 3 pipelines) |
 | Frontend `npm run build` | Succeeds (2026-12-18, after Milestone 2) |
 | 14-step context CRUD demo | Done in the browser (developer mouse mode, demo database, restart included), 2026-12-18 |
 | Clean clone from GitHub (new venv, `npm ci`) | 73 backend + 64 frontend tests passed, build succeeded, backend and frontend started and the app loaded (2026-12-18, Windows 11, Python 3.13, Node 22.17) |
 | Real webcam gameplay with context | Not tested yet (camera blocked in the test browser) |
+| Skeleton gestures → gameplay (simulated body, browser) | Passed 2026-12-18: swipe right/left highlight, swipe up opens/chooses/next, circle repeats; return stroke ignored after the window |
+| Object gestures → gameplay (drawn disc as canvas video, real YOLO11n, browser) | Passed 2026-12-18: swipe right, swipe up (open subject, choose answer), swipe left, slow circle (~2 s) repeats. A fast circle (1.3 s) was rejected: ~10 fps object detection gives too few points |
+| Real webcam: body moves / physical object | **Not tested — needs the team's webcam session** |
 
 ### Baseline (before Phase 2)
 

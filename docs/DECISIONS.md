@@ -18,3 +18,12 @@
 | 2026-12-18 | Teacher and admin pages use the default theme and mouse cursor | Adults' desk task; the student theme stays the child's |
 | 2026-12-18 | Private GitHub repo `sama7705/MoveMinds`; work split into packages with file ownership | Team collaboration with few merge conflicts (`docs/TASK_DISTRIBUTION.md`) |
 | 2026-12-18 | A class-list student the server no longer knows is cleared, never recreated | Found in the clean-clone test: a stale tab recreated a deleted student |
+| 2026-12-18 | Final vocabulary: swipe left/right = highlight previous/next card, swipe up = choose / open / next, swipe down = scroll, circle = repeat question (spoken if sounds are on); wave = no action | Gameplay review: a child can finish a full quiz with 4 moves; up is "choose" because the highlighted card is already chosen by left/right |
+| 2026-12-18 | DollarPy classes = shapes (line_h, line_v, circle, wave); direction comes from the ordered trajectory | $P compares unordered point clouds, so it cannot tell left from right (shown by a test) |
+| 2026-12-18 | `min_score` 0.42 → 0.6 | Synthetic evaluation: random-walk false accepts fell from many to 2/40 while swipes stayed at 37–38/40 (synthetic, not recorded data) |
+| 2026-12-18 | Return stroke (opposite swipe within 1 s) is ignored, both techniques | Bringing the hand/object back to the start otherwise triggers the opposite command |
+| 2026-12-18 | Raising the arm from rest / lowering it to rest is not a swipe (skeleton) | Children raise and drop the arm all the time |
+| 2026-12-18 | YOLO: `predict` + own centroid tracker instead of ByteTrack | ByteTrack lost a fast-moving object and gave it a new ID |
+| 2026-12-18 | Browser owns the camera; object mode streams 320 px JPEG frames over `/ws/vision` (≤12 fps, one frame in flight, 3 s reply watchdog) | One process opens the webcam; no second capture in Python |
+| 2026-12-18 | Technique switch in the Comfort panel (hand hold / body moves / object moves); `?technique=` for experiments | Experiment needs both techniques with identical tasks |
+| 2026-12-18 | Open-palm scrolling is off in body-moves mode (swipe down scrolls) | Arm swipes are made with an open hand and dragged the page |

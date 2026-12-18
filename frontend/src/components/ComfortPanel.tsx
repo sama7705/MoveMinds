@@ -4,6 +4,8 @@ import { DWELL_OPTIONS, useComfort, type ComfortSettings } from '../settings/Com
 import { useGesture } from '../gesture/GestureContext';
 import { cn } from '../lib/cn';
 import { DwellButton } from './DwellButton';
+import { useStoreSelector } from '../gesture/store';
+import { interactionStore, setTechnique, TECHNIQUE_INFO, type Technique } from '../interaction/commands';
 
 function Row({ title, hint, children }: { title: string; hint: string; children: ReactNode }) {
   return (
@@ -45,6 +47,7 @@ function Toggle({ k, on, update }: { k: keyof ComfortSettings; on: boolean; upda
 export function ComfortPanel() {
   const { settings, update, panelOpen, setPanelOpen } = useComfort();
   const { engine } = useGesture();
+  const technique = useStoreSelector(interactionStore, (s) => s.technique);
 
   // Opening or closing the dialog cancels any dwell so nothing behind/inside it fires by accident.
   useEffect(() => {
@@ -74,6 +77,25 @@ export function ComfortPanel() {
 
         {/* Scrolls with the open-palm gesture when it does not fit (small screens / bigger buttons). */}
         <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
+          <div className="rounded-3xl bg-sun-soft px-6 py-4" data-testid="technique-switch">
+            <p className="text-[1.25rem] font-semibold text-ink">How do you want to play?</p>
+            <p className="text-[0.95rem] text-muted">
+              Hand hold always works. Body and object moves add swipes: 👈👉 pick an answer, 👆 choose / next, 👇 scroll, 🔄 hear the question again.
+            </p>
+            <div className="mt-3 grid grid-cols-3 gap-3">
+              {(Object.keys(TECHNIQUE_INFO) as Technique[]).map((t) => (
+                <DwellButton
+                  key={t}
+                  onSelect={() => setTechnique(t)}
+                  aria-pressed={technique === t}
+                  className={cn('min-h-[4.5rem] rounded-2xl px-3 text-left', technique === t ? 'bg-brand text-white' : 'bg-white text-ink')}
+                >
+                  <span className="block text-[1.2rem] font-bold">{TECHNIQUE_INFO[t].icon} {TECHNIQUE_INFO[t].label}</span>
+                  <span className={cn('block text-[0.9rem]', technique === t ? 'text-white/85' : 'text-muted')}>{TECHNIQUE_INFO[t].hint}</span>
+                </DwellButton>
+              ))}
+            </div>
+          </div>
           <Row title="Hold time" hint="How long to hold your hand still to choose.">
             {DWELL_OPTIONS.map((ms) => (
               <Choice key={ms} active={settings.dwellMs === ms} label={`${ms / 1000}s`} onSelect={() => update({ dwellMs: ms })} />

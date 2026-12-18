@@ -5,10 +5,11 @@ the new frames and may emit gesture events (sent to the client as `gesture` mess
 may also report every movement they examined, accepted or not (sent as `movement` messages, for
 developer diagnostics).
 
-- `DollarPyClassifier`: trajectory gestures (wave_left, wave_right, draw_circle). Wrist paths are
-  segmented into movements (app/trajectory.py) and matched with DollarPy against templates
-  (app/dollar.py). Uncertain matches are rejected with thresholds from
-  app/gesture_templates/calibration.json.
+- `DollarPyClassifier`: trajectory gestures of the skeleton technique. Wrist paths are segmented
+  into movements (app/trajectory.py), DollarPy picks the shape class (app/dollar.py) and the ordered
+  path gives the direction (app/strokes.py, shared with the YOLO object technique). Output names:
+  swipe_left/right/up/down, circle (the shared vocabulary) and wave_left/right (no app action).
+  Uncertain matches are rejected with thresholds from app/gesture_templates/calibration.json.
 - `RaisedHandRule`: the static raise_hand posture (wrist held above shoulder). Not DollarPy.
 
 Scores are classifier-specific similarities, not probabilities.
@@ -22,8 +23,9 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from .dollar import DollarMatcher, load_templates
+from .strokes import StrokeRules, family_margin, is_return_stroke, recognize_stroke
 from .realtime_schemas import CompactFrame
-from .trajectory import MovementSegmenter, Segment, horizontal_reversals, path_length, prepare, wrist_point
+from .trajectory import MovementSegmenter, Segment, path_length, prepare, wrist_point
 
 WINDOW_FRAMES = 90  # ~6 s at the client's ~15 fps send rate
 MIN_VISIBILITY = 0.5
@@ -73,6 +75,10 @@ class Thresholds:
     min_duration_ms: float = 350
     min_path: float = 0.8  # shoulder widths travelled
     refractory_ms: float = 1500  # same gesture, same hand: ignore a repeat that starts this soon after
+    rest_y: float = 1.25  # wrist this far below the shoulder line (shoulder widths) = arm at rest
+
+    def rules(self) -> StrokeRules:
+        return StrokeRules(min_score=self.min_score, min_margin=self.min_margin, min_reversals=self.min_reversals)
 
 
 def load_thresholds(path: Path = CALIBRATION_PATH) -> Thresholds:
@@ -91,7 +97,6 @@ def shared_matcher() -> DollarMatcher:
     return DollarMatcher(templates)
 
 
-GESTURE_FOR_LABEL = {"wave": "wave_{side}", "circle": "draw_circle"}
 
 
 @dataclass
@@ -133,6 +138,7 @@ class DollarPyClassifier:
         self.th = thresholds or load_thresholds()
         self.segmenters = {side: MovementSegmenter(side) for side in ("left", "right")}
         self.last_emitted: dict[tuple[str, str], float] = {}
+        self.last_swipe: dict[str, tuple[str, float]] = {}  # per hand: (gesture, end time)
         self.motion_gesture: dict[str, str | None] = {"left": None, "right": None}
         self.reports: list[MovementReport] = []
         self.record = record  # optional callback(segment, report) used to collect real recordings
@@ -174,29 +180,24 @@ class DollarPyClassifier:
             report.reason = "too_small"
             return None, report
 
-        match = self.matcher.match(pts)
+        verdict = recognize_stroke(self.matcher, th.rules(), pts, mirrored=True, side=seg.side)
+        match = verdict.match
         report.label, report.score, report.distance = match.label, match.score, match.distance
-        report.runner_up, report.margin = match.runner_up, match.margin
+        report.runner_up, report.margin, report.reversals = match.runner_up, family_margin(match), verdict.reversals
         report.result = "rejected"
-        if match.label is None:
-            report.reason = "no_match"
+        if verdict.gesture is None:
+            report.reason = verdict.reason
             return None, report
-        if match.label.startswith("reject."):
-            report.reason = f"non_gesture:{match.label}"
+        # Skeleton-only guards: raising the arm from rest, or dropping it back to rest, is a vertical
+        # line too, but it is how every movement starts and ends, so it must not scroll or confirm.
+        if verdict.gesture == "swipe_up" and pts[0][1] > th.rest_y:
+            report.reason = "arm_raised_from_rest"
             return None, report
-        if match.score < th.min_score:
-            report.reason = "low_score"
+        if verdict.gesture == "swipe_down" and pts[-1][1] > th.rest_y:
+            report.reason = "arm_lowered_to_rest"
             return None, report
-        if match.margin < th.min_margin:
-            report.reason = "ambiguous"
-            return None, report
-        if match.label == "wave":
-            report.reversals = horizontal_reversals(pts)
-            if report.reversals < th.min_reversals:
-                report.reason = "not_a_wave:too_few_reversals"
-                return None, report
 
-        gesture = GESTURE_FOR_LABEL[match.label].format(side=seg.side)
+        gesture = verdict.gesture
         report.gesture = gesture
         if seg.reason == "split":
             self.motion_gesture[seg.side] = gesture
@@ -208,15 +209,24 @@ class DollarPyClassifier:
             report.result, report.reason = "suppressed", "refractory"
             return None, report
 
+        if is_return_stroke(gesture, seg.samples[0].t, self.last_swipe.get(seg.side)):
+            report.result, report.reason = "suppressed", "return_stroke"
+            return None, report
+
         self.last_emitted[(gesture, seg.side)] = end_t
+        if gesture.startswith("swipe_"):
+            self.last_swipe[seg.side] = (gesture, end_t)
         report.result = "recognized"
         details = {
             "side": seg.side,
             "distance": match.distance,
-            "margin": round(match.margin, 4),
+            "margin": round(family_margin(match), 4),
             "durationMs": round(seg.duration_ms),
             "templateClass": match.label,
+            "technique": "skeleton",
         }
+        if verdict.direction:
+            details["direction"] = verdict.direction
         if report.reversals is not None:
             details["reversals"] = report.reversals
         return GestureEvent(gesture, match.score, self.name, end_t, details), report

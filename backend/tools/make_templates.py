@@ -42,9 +42,14 @@ def synthetic_templates() -> list[dict]:
     for aspect, loops, start in [(1.0, 1.0, 0), (1.0, 1.15, 1.6), (0.8, 1.05, 3.1), (1.25, 1.05, 4.7), (0.9, 1.2, 0.8), (1.1, 1.0, 2.4)]:
         add("circle", "circle_shape", {"radius": 0.5, "aspect": aspect, "loops": loops, "start_rad": start}, circle_shape(0.5, aspect, loops, 1, start))
 
-    # Known non-gestures: arm going up or down (the raise-hand posture is detected by a separate rule).
-    for dx, bow in [(0.0, 0.0), (0.3, 0.15), (-0.3, -0.15), (0.15, 0.25)]:
-        add("reject.vertical", "line_shape", {"dx": dx, "dy": -2.4, "bow": bow}, line_shape(dx, -2.4, bow))
+    # Straight strokes for the swipe vocabulary. $P ignores direction, so ONE class per axis:
+    # the direction (left/right, up/down) is read from the ordered trajectory in app/strokes.py.
+    for dx, bow in [(1.6, 0.0), (1.4, 0.12), (1.8, -0.12), (1.2, 0.2), (1.6, -0.2), (1.5, 0.06)]:
+        tilt = rng.uniform(-0.25, 0.25)
+        add("line_h", "line_shape", {"dx": dx, "dy": dx * tilt, "bow": bow}, line_shape(dx, dx * tilt, bow))
+    for dy, bow in [(1.6, 0.0), (1.4, 0.12), (1.8, -0.12), (1.2, 0.2), (1.6, -0.2), (1.5, 0.06)]:
+        tilt = rng.uniform(-0.25, 0.25)
+        add("line_v", "line_shape", {"dx": dy * tilt, "dy": dy, "bow": bow}, line_shape(dy * tilt, dy, bow))
     return out
 
 
@@ -60,9 +65,10 @@ def main() -> None:
             "tools/add_template.py; those are stored with source 'recorded'." % SEED,
             "generated": date.today().isoformat(),
             "labels": {
-                "wave": "side-to-side hand wave (reported as wave_left / wave_right by which wrist moved)",
-                "circle": "hand draws a circle in the air (reported as draw_circle)",
-                "reject.vertical": "arm raised or lowered: a known non-gesture, never reported",
+                "wave": "side-to-side hand wave (wave_left / wave_right; no app action)",
+                "circle": "a circle drawn in the air (circle = repeat the question)",
+                "line_h": "horizontal stroke; direction from the ordered path gives swipe_left / swipe_right",
+                "line_v": "vertical stroke; direction from the ordered path gives swipe_up / swipe_down",
             },
         },
         "templates": synthetic_templates() + recorded,

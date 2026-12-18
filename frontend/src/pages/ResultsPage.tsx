@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
 import { LevelBadge } from '../components/LevelBadge';
@@ -5,10 +6,37 @@ import { DwellButton } from '../components/DwellButton';
 import { useResults } from '../game/ResultsContext';
 import { resultHeadline } from '../game/session';
 import { cn } from '../lib/cn';
+import { useStoreSelector } from '../gesture/store';
+import { interactionStore } from '../interaction/commands';
+import { useGestureCommands } from '../interaction/useGestureCommands';
 
 export function ResultsPage() {
   const navigate = useNavigate();
   const { lastResult: r } = useResults();
+  const swiping = useStoreSelector(interactionStore, (s) => s.technique !== 'hand');
+  const [focus, setFocus] = useState(0);
+  const actions = r
+    ? [
+        { label: 'Play Again', go: () => navigate(`/play/${r.categoryId}`) },
+        { label: 'Choose Another Category', go: () => navigate('/categories') },
+        { label: 'Back to Home', go: () => navigate('/') },
+      ]
+    : [];
+  const move = (step: number) => {
+    const next = (focus + step + actions.length) % actions.length;
+    setFocus(next);
+    return `Highlighted ${actions[next].label}`;
+  };
+  useGestureCommands({
+    swipe_left: () => (r ? move(-1) : null),
+    swipe_right: () => (r ? move(1) : null),
+    swipe_up: () => {
+      if (!r) return null;
+      actions[focus].go();
+      return actions[focus].label;
+    },
+  });
+  const ring = (i: number) => swiping && focus === i && 'ring-[6px] ring-brand shadow-xl shadow-brand/30';
   if (!r) return <Navigate to="/categories" replace />;
   const { title, subtitle } = resultHeadline(r);
 
@@ -47,20 +75,20 @@ export function ResultsPage() {
           <div className="mt-12 flex flex-wrap gap-5">
             <DwellButton
               onSelect={() => navigate(`/play/${r.categoryId}`)}
-              className="min-h-[4.5rem] rounded-[1.5rem] bg-brand px-8 text-[1.6rem] font-bold text-white"
+              className={cn('min-h-[4.5rem] rounded-[1.5rem] bg-brand px-8 text-[1.6rem] font-bold text-white', ring(0))}
             >
               ↻ Play Again
             </DwellButton>
             <DwellButton
               onSelect={() => navigate('/categories')}
-              className="min-h-[4.5rem] rounded-[1.5rem] bg-sky px-8 text-[1.6rem] font-bold text-ink"
+              className={cn('min-h-[4.5rem] rounded-[1.5rem] bg-sky px-8 text-[1.6rem] font-bold text-ink', ring(1))}
             >
               ✋ Choose Another Category
             </DwellButton>
           </div>
           <DwellButton
             onSelect={() => navigate('/')}
-            className="mt-5 min-h-[4.5rem] rounded-[1.5rem] bg-white px-8 text-[1.6rem] font-bold text-ink"
+            className={cn('mt-5 min-h-[4.5rem] rounded-[1.5rem] bg-white px-8 text-[1.6rem] font-bold text-ink', ring(2))}
           >
             ⌂ Back to Home
           </DwellButton>

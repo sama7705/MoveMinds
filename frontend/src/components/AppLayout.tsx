@@ -9,6 +9,8 @@ import { HandCursor } from './HandCursor';
 import { HandStatusBanner } from './HandStatusBanner';
 import { PlayerPanel } from './PlayerPanel';
 import { ScrollTutorialTip } from './ScrollTutorialTip';
+import { GestureFeedback } from '../interaction/GestureFeedback';
+import { TechniqueRuntime } from '../interaction/TechniqueRuntime';
 
 /** Every screen shows the small docked preview except Camera Setup, which has its own large one. */
 const PREVIEW_ROUTES = [/^\/$/, /^\/categories$/, /^\/play\//, /^\/results$/, /^\/rationale$/];
@@ -81,6 +83,8 @@ export function AppLayout() {
           <DiagnosticsPanel />
         </Suspense>
       )}
+      <TechniqueRuntime />
+      <GestureFeedback />
       <HandCursor />
     </div>
   );

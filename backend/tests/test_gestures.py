@@ -125,7 +125,7 @@ def test_losing_the_wrist_ends_the_movement():
 def test_templates_file_has_provenance_and_expected_classes():
     templates, meta = load_templates()
     labels = {t.label for t in templates}
-    assert {"wave", "circle", "reject.vertical"} <= labels
+    assert {"wave", "circle", "line_h", "line_v"} <= labels
     assert all(t.source in ("synthetic", "recorded") for t in templates)
     assert "GENERATED" in meta["synthetic_note"]
     raw = json.loads((__import__("app.dollar", fromlist=["x"]).TEMPLATES_PATH).read_text())
@@ -184,30 +184,46 @@ def test_wave_is_recognised_per_hand(side):
 
 def test_circle_is_recognised():
     events, reports = run(DollarPyClassifier(), circle_seq(random.Random(6)))
-    assert [e.name for e in events] == ["draw_circle"]
+    assert [e.name for e in events] == ["circle"]
     assert reports[0]["label"] == "circle"
 
 
-@pytest.mark.parametrize(
-    "gen, expected_reason",
-    [(gen_raise, "non_gesture:reject.vertical"), (gen_swipe, None)],
-)
-def test_known_non_gestures_are_rejected(gen, expected_reason):
+def test_raising_or_lowering_the_arm_is_never_a_swipe():
+    """A vertical line from/to the resting arm is how every movement starts and ends."""
     rng = random.Random(7)
     for _ in range(5):
-        shape, dur, centre = gen(rng, "right")
+        shape, dur, centre = gen_raise(rng, "right")
         events, reports = run(DollarPyClassifier(), sequence(shape, dur, centre, rng))
         assert events == []
         assert all(r["result"] in ("rejected", "ignored") for r in reports)
-        if expected_reason and reports:
-            assert any(r["reason"] == expected_reason for r in reports)
+        assert any(r["reason"] in ("arm_raised_from_rest", "arm_lowered_to_rest") for r in reports)
 
 
-def test_single_swipe_is_not_a_wave_even_if_dollarpy_says_wave():
+@pytest.mark.parametrize(
+    "dx, dy, start, expected",
+    [
+        (-1.4, 0.1, (-0.4, 0.2), "swipe_right"),  # raw x decreasing = the child's right (mirrored view)
+        (1.4, -0.1, (-0.4, 0.2), "swipe_left"),
+        (0.1, -1.4, (-0.6, -0.3), "swipe_up"),
+        (0.1, 1.3, (-0.6, -0.4), "swipe_down"),
+    ],
+)
+def test_swipes_get_their_direction_from_the_ordered_path(dx, dy, start, expected):
     rng = random.Random(8)
-    events, reports = run(DollarPyClassifier(), sequence(line_shape(1.4, 0.0, 0.05), 600, HAND_UP["right"], rng))
-    assert events == []
-    assert reports and reports[0]["result"] == "rejected"
+    events, reports = run(DollarPyClassifier(), sequence(line_shape(dx, dy, 0.05), 500, start, rng))
+    assert [e.name for e in events] == [expected]
+    ev = events[0]
+    assert ev.details["templateClass"] == ("line_v" if expected in ("swipe_up", "swipe_down") else "line_h")
+    assert ev.details["technique"] == "skeleton" and "direction" in ev.details
+
+
+def test_dollarpy_alone_cannot_tell_left_from_right():
+    """$P point clouds ignore order: a stroke and its reverse score the same, so direction needs the path."""
+    from app.classifier import shared_matcher
+
+    pts = [(x / 10, 0.02 * (x % 3)) for x in range(15)]
+    a, b = shared_matcher().match(pts), shared_matcher().match(list(reversed(pts)))
+    assert a.label == b.label and abs(a.score - b.score) < 1e-6
 
 
 def test_random_trajectories_are_mostly_rejected():
@@ -292,7 +308,7 @@ def test_websocket_wave_and_circle_reach_the_client_as_dollarpy_events():
         circle = circle_seq(rng, "right", t0=wave[-1][0] + 2000)
         msgs = collect(ws, frames_for(wave + circle, "right"), sid)
     gestures = [m for m in msgs if m["type"] == "gesture" and m["classifier"] == "dollarpy"]
-    assert [g["name"] for g in gestures] == ["wave_right", "draw_circle"]
+    assert [g["name"] for g in gestures] == ["wave_right", "circle"]
     for g in gestures:
         assert g["sessionId"] == sid and 0 < g["score"] <= 1 and "distance" in g["details"]
     movements = [m for m in msgs if m["type"] == "movement"]
@@ -336,3 +352,12 @@ def test_recording_take_folder_is_sanitised():
     assert take_folder("negative") == Path("negative")
     for bad in ("../evil", "a/b/c", "/abs", "", None, "x y"):
         assert take_folder(bad) == Path()
+
+
+def test_bringing_the_hand_back_after_a_swipe_is_not_a_second_command():
+    rng = random.Random(21)
+    there = sequence(line_shape(-1.4, 0.0, 0.05), 500, (-0.4, 0.2), rng, t0=1000)
+    back = sequence(line_shape(1.4, 0.0, 0.05), 500, (-0.4, 0.2), rng, t0=there[-1][0] + 40)
+    events, reports = run(DollarPyClassifier(), there + back)
+    assert [e.name for e in events] == ["swipe_right"]
+    assert any(r["reason"] == "return_stroke" for r in reports)

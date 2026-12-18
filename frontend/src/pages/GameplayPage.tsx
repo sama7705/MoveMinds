@@ -16,6 +16,9 @@ import { useRealtime, useRealtimeSession } from '../realtime/RealtimeContext';
 import { cn } from '../lib/cn';
 import { playSound } from '../lib/sound';
 import { useComfort } from '../settings/ComfortContext';
+import { interactionStore } from '../interaction/commands';
+import { useGestureCommands } from '../interaction/useGestureCommands';
+import { speak } from '../lib/speech';
 
 export function GameplayPage() {
   const { categoryId } = useParams();
@@ -54,6 +57,51 @@ function Game({ category }: { category: Category }) {
   }, [game.lastAnswer, realtime]);
 
   const answering = game.phase === 'answering' && !paused;
+  const technique = useStoreSelector(interactionStore, (s) => s.technique);
+  const swiping = technique !== 'hand';
+  // Answer highlighted by swipes (both techniques); reset for every new question.
+  const [focus, setFocus] = useState(0);
+  const [repeatKey, setRepeatKey] = useState(0);
+  useEffect(() => setFocus(0), [game.index]);
+
+  useGestureCommands({
+    swipe_left: () => {
+      if (!answering || !game.question) return null;
+      const n = game.question.choices.length;
+      const next = (focus - 1 + n) % n;
+      setFocus(next);
+      return `Highlighted “${game.question.choices[next]}”`;
+    },
+    swipe_right: () => {
+      if (!answering || !game.question) return null;
+      const n = game.question.choices.length;
+      const next = (focus + 1) % n;
+      setFocus(next);
+      return `Highlighted “${game.question.choices[next]}”`;
+    },
+    swipe_up: () => {
+      if (paused) {
+        setPaused(false);
+        return 'Back to the game';
+      }
+      if (answering && game.question) {
+        const choice = game.question.choices[Math.min(focus, game.question.choices.length - 1)];
+        game.select(choice);
+        return `Chose “${choice}”`;
+      }
+      if (game.phase === 'feedback') {
+        game.next();
+        return game.index === game.total - 1 ? 'Showing your results' : 'Next question';
+      }
+      return null;
+    },
+    circle: () => {
+      if (!game.question) return null;
+      setRepeatKey((k) => k + 1);
+      if (settings.sounds) speak(game.question.prompt);
+      return 'Question repeated';
+    },
+  });
 
   useEffect(() => {
     if (game.lastAnswer && settings.sounds) playSound(game.lastAnswer.isCorrect ? 'correct' : 'wrong');
@@ -118,7 +166,13 @@ function Game({ category }: { category: Category }) {
 
         {/* Question */}
         <section className="mt-8 flex min-h-[10.5rem] flex-col items-center justify-center rounded-[2rem] bg-white px-10 py-6 text-center [@media(max-height:820px)]:mt-5 [@media(max-height:820px)]:min-h-[7.5rem] [@media(max-height:820px)]:py-4">
-          <h2 className="text-[3.4rem] font-bold leading-tight text-ink [@media(max-height:820px)]:text-[2.6rem]" aria-live="polite">{q.prompt}</h2>
+          <h2
+            key={repeatKey}
+            className={cn('text-[3.4rem] font-bold leading-tight text-ink [@media(max-height:820px)]:text-[2.6rem]', repeatKey > 0 && 'animate-pop')}
+            aria-live="polite"
+          >
+            {q.prompt}
+          </h2>
           {q.visual && <p className="mt-2 text-[3rem] leading-none [@media(max-height:820px)]:text-[2.4rem]" aria-hidden>{q.visual}</p>}
           {q.id.startsWith('t') && (
             <p className="mt-3 rounded-full bg-lavender px-4 py-1 text-[1.05rem] font-semibold text-ink" data-testid="teacher-question">
@@ -127,12 +181,13 @@ function Game({ category }: { category: Category }) {
           )}
         </section>
 
-        <Feedback answer={game.lastAnswer} />
+        <Feedback answer={game.lastAnswer} swiping={swiping} />
 
         {/* Answers */}
         <div className={cn('grid gap-6 lg:px-6', q.choices.length === 3 ? 'grid-cols-3 lg:gap-16' : 'grid-cols-2 lg:gap-10')}>
-          {q.choices.map((choice) => {
+          {q.choices.map((choice, i) => {
             const chosen = game.selected === choice;
+            const focused = swiping && answering && i === focus;
             const correct = choice === q.answer;
             const reveal = game.phase === 'feedback';
             return (
@@ -141,7 +196,9 @@ function Game({ category }: { category: Category }) {
                 onSelect={() => game.select(choice)}
                 disabled={!answering}
                 aria-label={`Answer ${choice}`}
+                data-focused={focused || undefined}
                 className={cn(
+                  focused && 'ring-[6px] ring-brand shadow-xl shadow-brand/30 scale-[1.03] transition-transform',
                   'flex h-[11.5rem] items-center justify-center break-words rounded-[2rem] px-4 font-bold text-ink [@media(max-height:820px)]:h-[9.5rem]',
                   q.choices.some((c) => c.length > 7) ? 'text-[2.4rem] leading-tight' : 'text-[3.75rem]',
                   !reveal && 'bg-white',
@@ -166,6 +223,7 @@ function Game({ category }: { category: Category }) {
               className="min-h-[4.5rem] rounded-[1.5rem] bg-brand px-12 text-[1.75rem] font-bold text-white shadow-lg shadow-brand/25"
             >
               {isLast ? 'See My Results →' : 'Next Question →'}
+              {swiping && <span className="ml-3 text-[1.1rem] font-semibold text-white/85">(or 👆 swipe up)</span>}
             </DwellButton>
           ) : (
             <HoldHint />
@@ -198,10 +256,11 @@ function Game({ category }: { category: Category }) {
   );
 }
 
-function Feedback({ answer }: { answer: { isCorrect: boolean; correct: string } | null }) {
+function Feedback({ answer, swiping }: { answer: { isCorrect: boolean; correct: string } | null; swiping: boolean }) {
   return (
     <p className="my-6 min-h-[2.25rem] text-center text-[1.4rem] text-muted [@media(max-height:820px)]:my-3" aria-live="assertive">
-      {!answer && '✋ Move your hand over an answer and hold to choose!'}
+      {!answer && !swiping && '✋ Move your hand over an answer and hold to choose!'}
+      {!answer && swiping && '👈 👉 Swipe to pick an answer · 👆 Swipe up to choose · 🔄 Circle to hear it again'}
       {answer?.isCorrect && <span className="font-bold text-ink">🎉 Great job! You earned a star ⭐</span>}
       {answer && !answer.isCorrect && (
         <span className="font-bold text-ink">

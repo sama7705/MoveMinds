@@ -1,102 +1,103 @@
 {
- "note": "Thresholds chosen on SYNTHETIC validation sequences (seed 2) and reported on a held-out SYNTHETIC test set (seed 3). Not a measure of real-world accuracy. Scores are DollarPy similarities, not probabilities.",
- "created": "2026-11-03",
- "selection_rule": "maximise recognised positives with false_accept <= 0.02 and wrong_class <= 0.02",
- "dataset": {
-  "positives_per_gesture": 25,
-  "negatives_per_type": 30,
-  "negative_types": [
-   "raise_or_lower",
-   "swipe",
-   "vertical_shake",
-   "random_walk"
-  ],
-  "sampling_hz": [
-   10,
-   15,
-   20
-  ],
-  "noise_shoulder_widths": [
-   0.01,
-   0.035
-  ]
- },
- "chosen": {
-  "min_score": 0.42,
-  "min_margin": 0.15,
-  "min_reversals": 2,
-  "min_duration_ms": 350,
-  "min_path": 0.8,
-  "refractory_ms": 1500
- },
- "validation": {
-  "recognised": 0.82,
-  "wrong_class": 0.0,
-  "false_accept": 0.017,
-  "per_gesture_recognised": {
-   "draw_circle": "36/50",
-   "wave_left": "24/25",
-   "wave_right": "22/25"
-  },
-  "false_accepts_by_negative": {
-   "raise_or_lower": "0/30",
-   "swipe": "0/30",
-   "vertical_shake": "0/30",
-   "random_walk": "2/30"
-  }
- },
- "held_out_test": {
-  "recognised": 0.88,
-  "wrong_class": 0.0,
-  "false_accept": 0.0,
-  "per_gesture_recognised": {
-   "draw_circle": "42/50",
-   "wave_left": "23/25",
-   "wave_right": "23/25"
-  },
-  "false_accepts_by_negative": {
-   "raise_or_lower": "0/30",
-   "swipe": "0/30",
-   "vertical_shake": "0/30",
-   "random_walk": "0/30"
-  }
- },
- "synthetic_previous_chosen": {
-  "min_score": 0.5,
-  "min_margin": 0.15,
-  "min_reversals": 2,
-  "min_duration_ms": 350,
-  "min_path": 0.8,
-  "refractory_ms": 1500
- },
- "real": {
-  "note": "Thresholds chosen on REAL webcam validation recordings (one person). Scores are DollarPy similarities, not probabilities.",
+  "note": "Thresholds chosen on SYNTHETIC validation sequences (seed 2) and reported on a held-out SYNTHETIC test set (seed 3). Not a measure of real-world accuracy. Scores are DollarPy similarities, not probabilities.",
   "created": "2026-11-03",
-  "validation_dir": "recordings\\val_real",
+  "selection_rule": "maximise recognised positives with false_accept <= 0.02 and wrong_class <= 0.02",
+  "dataset": {
+    "positives_per_gesture": 25,
+    "negatives_per_type": 30,
+    "negative_types": [
+      "raise_or_lower",
+      "swipe",
+      "vertical_shake",
+      "random_walk"
+    ],
+    "sampling_hz": [
+      10,
+      15,
+      20
+    ],
+    "noise_shoulder_widths": [
+      0.01,
+      0.035
+    ]
+  },
+  "chosen": {
+    "min_score": 0.6,
+    "min_margin": 0.15,
+    "min_reversals": 2,
+    "min_duration_ms": 350,
+    "min_path": 0.8,
+    "refractory_ms": 1500
+  },
   "validation": {
-   "recognised": 0.444,
-   "wrong_class": 0.0,
-   "false_accept": 0.014,
-   "by_take": {
-    "draw_circle": {
-     "segments": 3,
-     "missed": 3
+    "recognised": 0.82,
+    "wrong_class": 0.0,
+    "false_accept": 0.017,
+    "per_gesture_recognised": {
+      "draw_circle": "36/50",
+      "wave_left": "24/25",
+      "wave_right": "22/25"
     },
-    "negative": {
-     "segments": 364,
-     "false:wave_left": 5
-    },
-    "wave_left": {
-     "segments": 1,
-     "missed": 1,
-     "too_small": 1
-    },
-    "wave_right": {
-     "segments": 68,
-     "missed": 36,
-     "recognised": 32
+    "false_accepts_by_negative": {
+      "raise_or_lower": "0/30",
+      "swipe": "0/30",
+      "vertical_shake": "0/30",
+      "random_walk": "2/30"
     }
-   }
-  }
- }
+  },
+  "held_out_test": {
+    "recognised": 0.88,
+    "wrong_class": 0.0,
+    "false_accept": 0.0,
+    "per_gesture_recognised": {
+      "draw_circle": "42/50",
+      "wave_left": "23/25",
+      "wave_right": "23/25"
+    },
+    "false_accepts_by_negative": {
+      "raise_or_lower": "0/30",
+      "swipe": "0/30",
+      "vertical_shake": "0/30",
+      "random_walk": "0/30"
+    }
+  },
+  "synthetic_previous_chosen": {
+    "min_score": 0.5,
+    "min_margin": 0.15,
+    "min_reversals": 2,
+    "min_duration_ms": 350,
+    "min_path": 0.8,
+    "refractory_ms": 1500
+  },
+  "real": {
+    "note": "Thresholds chosen on REAL webcam validation recordings (one person). Scores are DollarPy similarities, not probabilities.",
+    "created": "2026-11-03",
+    "validation_dir": "recordings\\val_real",
+    "validation": {
+      "recognised": 0.444,
+      "wrong_class": 0.0,
+      "false_accept": 0.014,
+      "by_take": {
+        "draw_circle": {
+          "segments": 3,
+          "missed": 3
+        },
+        "negative": {
+          "segments": 364,
+          "false:wave_left": 5
+        },
+        "wave_left": {
+          "segments": 1,
+          "missed": 1,
+          "too_small": 1
+        },
+        "wave_right": {
+          "segments": 68,
+          "missed": 36,
+          "recognised": 32
+        }
+      }
+    }
+  },
+  "chosen_note": "2026-12-18: min_score raised from 0.42 to 0.6 when swipes became app actions (line_h/line_v classes). At 0.42, 2 of 15 synthetic random walks became a swipe/circle; at 0.6 none did, while synthetic swipes score 0.8-0.95 and synthetic circles ~0.75. Synthetic data only: re-check with real recordings (tools/real_eval.py)."
 }
